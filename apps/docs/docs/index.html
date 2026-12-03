@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Docs · iconfx</title>
+    <meta
+      name="description"
+      content="Install iconfx, use the icons in React, pick a variant and accent colour, play the animations, keep them accessible, and use the raw SVG without React."
+    />
+    <!-- partial:head -->
+    <link rel="stylesheet" href="/src/styles/docs.css" />
+    <script type="module" src="/src/pages/docs.tsx"></script>
+  </head>
+  <body data-page="docs">
+    <!-- partial:header -->
+
+    <main id="main">
+      <section class="page-head container">
+        <p class="note">Sheet 04 · Specification</p>
+        <h1>Using iconfx.</h1>
+        <p>Everything you need, from the install command to the last prop. Each section is short.</p>
+      </section>
+
+      <div class="container docs">
+        <nav class="toc" aria-label="On this page">
+          <p class="note">On this sheet</p>
+          <ol>
+            <li><a href="#install">Install</a></li>
+            <li><a href="#usage">Use an icon</a></li>
+            <li><a href="#props">Props</a></li>
+            <li><a href="#variants">Variants</a></li>
+            <li><a href="#accent">Accent colour</a></li>
+            <li><a href="#animation">Animation</a></li>
+            <li><a href="#accessibility">Accessibility</a></li>
+            <li><a href="#svg">Without React</a></li>
+            <li><a href="#nextjs">Next.js</a></li>
+            <li><a href="#size">Bundle size</a></li>
+            <li><a href="#rules">How icons are drawn</a></li>
+          </ol>
+        </nav>
+
+        <div class="docs-body">
+          <section id="install" class="doc">
+            <p class="note note-accent">01</p>
+            <h2>Install</h2>
+            <p>iconfx needs React 18 or 19 and has no other dependencies.</p>
+            <div class="install">
+              <code id="install-npm">npm i @chetanyatrehan/iconfx</code>
+              <button class="copy-button" type="button" data-copy="install-npm">Copy</button>
+            </div>
+            <p class="muted small">Or with pnpm: <code>pnpm add @chetanyatrehan/iconfx</code> · yarn: <code>yarn add @chetanyatrehan/iconfx</code></p>
+          </section>
+
+          <section id="usage" class="doc">
+            <p class="note note-accent">02</p>
+            <h2>Use an icon</h2>
+            <p>
+              Every icon is a named export ending in <code>Icon</code>. Import only the ones you use; your
+              bundler leaves the rest out.
+            </p>
+            <div class="code-block">
+              <button class="copy-button" type="button" data-copy="usage-code">Copy</button>
+              <pre class="code"><code id="usage-code">import { BellIcon, HeartIcon } from "@chetanyatrehan/iconfx";
+
+export function Toolbar() {
+  return (
+    &lt;nav&gt;
+      &lt;BellIcon title="Notifications" /&gt;
+      &lt;HeartIcon variant="duo" size={32} animate="hover" /&gt;
+    &lt;/nav&gt;
+  );
+}</code></pre>
+            </div>
+            <p>
+              Find names on the <a href="/icons/">catalogue</a>: <code>arrow-right</code> becomes
+              <code>ArrowRightIcon</code>.
+            </p>
+          </section>
+
+          <section id="props" class="doc">
+            <p class="note note-accent">03</p>
+            <h2>Props</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Prop</th>
+                    <th>Type</th>
+                    <th>Default</th>
+                    <th>What it does</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>variant</code></td>
+                    <td><code>"line" | "duo" | "solid"</code></td>
+                    <td><code>"line"</code></td>
+                    <td>Drawing style</td>
+                  </tr>
+                  <tr>
+                    <td><code>size</code></td>
+                    <td>number or CSS length</td>
+                    <td><code>24</code></td>
+                    <td>Width and height</td>
+                  </tr>
+                  <tr>
+                    <td><code>color</code></td>
+                    <td>CSS colour</td>
+                    <td><code>"currentColor"</code></td>
+                    <td>Main colour; the default follows the text colour</td>
+                  </tr>
+                  <tr>
+                    <td><code>accent</code></td>
+                    <td>CSS colour</td>
+                    <td><code>--iconfx-accent</code></td>
+                    <td>Colour of the Duo tint and accent detail</td>
+                  </tr>
+                  <tr>
+                    <td><code>strokeWidth</code></td>
+                    <td>number</td>
+                    <td><code>1.75</code></td>
+                    <td>Stroke width on the 24 × 24 grid</td>
+                  </tr>
+                  <tr>
+                    <td><code>animate</code></td>
+                    <td><code>false | "hover" | "click" | true</code></td>
+                    <td><code>false</code></td>
+                    <td>When the animation plays; <code>true</code> loops it</td>
+                  </tr>
+                  <tr>
+                    <td><code>title</code></td>
+                    <td>string</td>
+                    <td>none</td>
+                    <td>Accessible name; without it the icon is hidden from screen readers</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Every other SVG attribute (<code>className</code>, <code>style</code>, <code>onClick</code>…) goes to the <code>&lt;svg&gt;</code>, and <code>ref</code> points to it.</p>
+          </section>
+
+          <section id="variants" class="doc">
+            <p class="note note-accent">04</p>
+            <h2>Variants</h2>
+            <div id="variants-demo" class="demo"></div>
+            <ul class="facts-list">
+              <li><strong>Line</strong> is the plain drawing, strokes only.</li>
+              <li><strong>Duo</strong> adds a soft 16% tint and exactly one accent detail: the dot on the bell, the sparkle on the heart.</li>
+              <li><strong>Solid</strong> fills the shape. Inner details are real holes, so the background shows through on any colour.</li>
+              <li>Arrows and chevrons have no shape to fill: in Duo only their head is the accent, and Solid draws them with a heavier stroke.</li>
+            </ul>
+          </section>
+
+          <section id="accent" class="doc">
+            <p class="note note-accent">05</p>
+            <h2>Accent colour</h2>
+            <p>Set it on one icon with the prop, or for the whole site with a CSS variable. The prop wins.</p>
+            <div class="code-block">
+              <div class="code-head">
+                <div class="code-tabs" role="tablist" data-tabs aria-label="Accent examples">
+                  <button role="tab" aria-selected="true" aria-controls="accent-css" type="button">CSS</button>
+                  <button role="tab" aria-selected="false" aria-controls="accent-prop" type="button">Prop</button>
+                </div>
+                <button class="copy-button" type="button" data-copy-active="accent">Copy</button>
+              </div>
+              <pre class="code" id="accent-css" data-panel="accent"><code>:root {
+  --iconfx-accent: #1d9e75;
+}</code></pre>
+              <pre class="code" id="accent-prop" data-panel="accent" hidden><code>&lt;BellIcon variant="duo" accent="#1d9e75" /&gt;</code></pre>
+            </div>
+          </section>
+
+          <section id="animation" class="doc">
+            <p class="note note-accent">06</p>
+            <h2>Animation</h2>
+            <p>
+              Every icon has its own animation. <code>animate="hover"</code> plays it when the pointer
+              enters the icon, <code>"click"</code> on each click, and <code>true</code> in a loop with a
+              short pause. Try them:
+            </p>
+            <div id="animation-demo" class="demo"></div>
+            <ul class="facts-list">
+              <li>Animations use the browser's Web Animations API. Each icon's keyframes live in its own module, so you only ship the animations you import, with no stylesheet to add.</li>
+              <li>Only <code>transform</code> and <code>opacity</code> change, which browsers animate off the main thread.</li>
+              <li>When the visitor has turned on reduced motion, nothing plays, and a running loop stops at once.</li>
+            </ul>
+          </section>
+
+          <section id="accessibility" class="doc">
+            <p class="note note-accent">07</p>
+            <h2>Accessibility</h2>
+            <p>
+              Most icons sit next to text and say nothing new, so by default they are hidden from screen
+              readers with <code>aria-hidden="true"</code>. When an icon stands alone, such as an icon-only
+              button, give it a name:
+            </p>
+            <div class="code-block">
+              <button class="copy-button" type="button" data-copy="a11y-code">Copy</button>
+              <pre class="code"><code id="a11y-code">&lt;button type="button"&gt;
+  &lt;BellIcon title="Notifications" /&gt;
+&lt;/button&gt;</code></pre>
+            </div>
+            <p>With a <code>title</code>, the icon gets <code>role="img"</code> and a unique, labelled <code>&lt;title&gt;</code> element.</p>
+          </section>
+
+          <section id="svg" class="doc">
+            <p class="note note-accent">08</p>
+            <h2>Without React</h2>
+            <p>Every icon and variant is also a plain SVG string, and an <code>.svg</code> file in the package.</p>
+            <div class="code-block">
+              <button class="copy-button" type="button" data-copy="svg-code">Copy</button>
+              <pre class="code"><code id="svg-code">import { bellDuo } from "@chetanyatrehan/iconfx/strings";
+
+// Or the file: node_modules/@chetanyatrehan/iconfx/dist/svg/bell-duo.svg</code></pre>
+            </div>
+            <p>Inline SVG keeps the accent variable working. The animations need the React components.</p>
+          </section>
+
+          <section id="nextjs" class="doc">
+            <p class="note note-accent">09</p>
+            <h2>Next.js</h2>
+            <p>
+              The icons are marked <code>"use client"</code>, so the App Router renders them on the
+              client. You can import and use them inside server components without any setup.
+            </p>
+          </section>
+
+          <section id="size" class="doc">
+            <p class="note note-accent">10</p>
+            <h2>Bundle size</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>What you import</th>
+                    <th>Added to your bundle</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>One icon, with its animation</td>
+                    <td>about 1.6 kB</td>
+                  </tr>
+                  <tr>
+                    <td>Each further icon</td>
+                    <td>about 0.1 kB</td>
+                  </tr>
+                  <tr>
+                    <td>One raw SVG string</td>
+                    <td>about 0.2 kB</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="muted small">Minified and brotli-compressed, measured in CI with size-limit.</p>
+          </section>
+
+          <section id="rules" class="doc">
+            <p class="note note-accent">11</p>
+            <h2>How icons are drawn</h2>
+            <ul class="facts-list">
+              <li>A 24 × 24 grid with 2 of padding, so every shape lives in a 20 × 20 live area.</li>
+              <li>A 1.75 stroke with round caps and joins, and four keyline shapes for a balanced size.</li>
+              <li>No colours in the source: only <code>currentColor</code>, and the accent comes from a variable.</li>
+              <li>A linter checks every rule in CI, and every batch is reviewed at 16 to 96 px before it ships.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- partial:footer -->
+  </body>
+</html>

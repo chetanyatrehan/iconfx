@@ -1,0 +1,183 @@
+.docs {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+/* ---------------------------------------------------------------- table of contents */
+.toc {
+  position: sticky;
+  top: calc(var(--header) + 24px);
+  padding-top: 4px;
+}
+
+.toc ol {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: toc;
+  border-left: 1px solid var(--ink);
+}
+
+.toc li {
+  counter-increment: toc;
+}
+
+.toc a {
+  display: flex;
+  gap: 10px;
+  padding: 5px 0 5px 14px;
+  margin-left: -1px;
+  border-left: 2px solid transparent;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.toc a::before {
+  content: counter(toc, decimal-leading-zero);
+  color: var(--faint);
+  font: 500 11px / 1.9 var(--mono);
+}
+
+.toc a:hover,
+.toc a[aria-current] {
+  color: var(--ink);
+}
+
+.toc a[aria-current] {
+  border-left-color: var(--accent);
+}
+
+.toc a[aria-current]::before {
+  color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- sections */
+.docs-body {
+  min-width: 0;
+  max-width: 760px;
+}
+
+/* Long package names in running text may break, so they never push the page wider. */
+.doc :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
+.doc {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 36px 0 44px;
+  border-top: 1px solid var(--ink);
+}
+
+.doc:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.doc h2 {
+  margin-top: -6px;
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+}
+
+.doc p {
+  font-size: 16.5px;
+}
+
+.doc .small {
+  font-size: 14px;
+}
+
+.facts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts-list li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.facts-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.6em;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--accent);
+}
+
+/* ---------------------------------------------------------------- live demos */
+.demo {
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+
+.demo-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.demo-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 26px 8px 14px;
+  border-right: 1px solid var(--rule);
+  text-align: center;
+}
+
+.demo-cell:last-child {
+  border-right: 0;
+}
+
+.demo-icons {
+  display: flex;
+  gap: 14px;
+}
+
+@media (max-width: 860px) {
+  .docs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .toc {
+    position: static;
+  }
+
+  .toc ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    border-left: 0;
+  }
+
+  .toc a {
+    padding: 4px 0;
+    border-left: 0;
+  }
+
+  .demo-row {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-cell {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .demo-cell:last-child {
+    border-bottom: 0;
+  }
+}
