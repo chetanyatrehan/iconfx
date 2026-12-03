@@ -14,6 +14,13 @@
     "limit": "1.75 kB"
   },
   {
+    "name": "Heaviest icon (grid)",
+    "path": "dist/icons/grid.js",
+    "import": "{ GridIcon }",
+    "ignore": ["react"],
+    "limit": "1.9 kB"
+  },
+  {
     "name": "All icons",
     "path": "dist/index.js",
     "import": "*",

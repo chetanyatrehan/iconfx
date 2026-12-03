@@ -50,7 +50,25 @@ describe("raw SVG exports", () => {
 
   it("uses the accent variable in Duo and no colour value anywhere else", () => {
     const { bellDuo, bellSolid } = strings as Record<string, string>;
-    expect(bellDuo).toContain("var(--iconfx-accent, #378ADD)");
+    expect(bellDuo).toContain("var(--iconfx-accent, #2453D6)");
     expect(bellSolid).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+  });
+});
+
+describe("per-icon budget", () => {
+  // A new icon over these limits is probably drawn with far more points than it needs.
+  const SVG_LIMIT = 1024;
+  const MODULE_LIMIT = 4096;
+
+  it(`keeps every raw SVG under ${SVG_LIMIT} bytes`, () => {
+    for (const [file, text] of Object.entries(svgFiles)) {
+      expect(text.length, file).toBeLessThanOrEqual(SVG_LIMIT);
+    }
+  });
+
+  it(`keeps every generated icon module under ${MODULE_LIMIT} bytes before minifying`, () => {
+    const modules = Object.entries(sources).filter(([file]) => file.includes("/generated/icons/"));
+    expect(modules.length).toBe(manifest.length);
+    for (const [file, code] of modules) expect(code.length, file).toBeLessThanOrEqual(MODULE_LIMIT);
   });
 });
