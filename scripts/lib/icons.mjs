@@ -41,7 +41,7 @@ export function readIcon(name, dir = ICONS_DIR) {
     name,
     /** @type {Record<"line" | "duo" | "solid", string>} */
     svg: /** @type {any} */ (svg),
-    /** @type {{ category: string, tags: string[] }} */
+    /** @type {{ category: string, tags: string[], kind?: "glyph" }} */
     meta,
     /** @type {Animation} */
     animation,

@@ -24,6 +24,23 @@ export const ACCENT = "$accent";
 export const DEFAULT_ACCENT = "#378ADD";
 /** Accent parts are painted through a style, because CSS variables in style rules work everywhere. */
 const ACCENT_PAINT = `var(--iconfx-accent, ${DEFAULT_ACCENT})`;
+/**
+ * Glyphs (arrows, chevrons) have no shape to fill, so their Solid variant is
+ * drawn heavier: 2.5 at the default 1.75, and in the same proportion for any
+ * other strokeWidth. Kept in sync with scripts/build-icons.mjs.
+ */
+export const GLYPH_SOLID_SCALE = 2.5 / 1.75;
+
+/** Options that change how an icon draws. */
+export type IconOptions = {
+  /** The icon has no closed shape; its Solid variant uses a heavier stroke. */
+  readonly glyph?: boolean;
+};
+
+function heavier(strokeWidth: number | string): number | string {
+  const value = Number(strokeWidth);
+  return Number.isFinite(value) ? Math.round(value * GLYPH_SOLID_SCALE * 1000) / 1000 : strokeWidth;
+}
 
 export type IconComponent = ForwardRefExoticComponent<IconProps & RefAttributes<SVGSVGElement>>;
 
@@ -59,11 +76,13 @@ const pascal = (name: string) =>
  * @param name kebab-case icon name, such as `"arrow-right"`
  * @param variants the icon's elements for each variant
  * @param animation the icon's animation, played by the `animate` prop
+ * @param options how the icon draws, such as `{ glyph: true }` for arrows
  */
 export function createIcon(
   name: string,
   variants: Readonly<Record<IconVariant, readonly IconNode[]>>,
   animation?: IconAnimation,
+  options: IconOptions = {},
 ): IconComponent {
   const prepared: Record<IconVariant, Prepared[]> = {
     line: prepare(variants.line),
@@ -162,7 +181,7 @@ export function createIcon(
         viewBox: "0 0 24 24",
         fill: "none",
         stroke: "currentColor",
-        strokeWidth,
+        strokeWidth: options.glyph && variant === "solid" ? heavier(strokeWidth) : strokeWidth,
         strokeLinecap: "round",
         strokeLinejoin: "round",
         color,

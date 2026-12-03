@@ -137,8 +137,8 @@ function toMarkup(nodes) {
  * @param {IconNode[]} nodes
  * @returns {string} a complete, standalone SVG document
  */
-export function toSvgFile(nodes) {
-  const root = Object.entries(ROOT_ATTRIBUTES)
+export function toSvgFile(nodes, strokeWidth = ROOT_ATTRIBUTES["stroke-width"]) {
+  const root = Object.entries({ ...ROOT_ATTRIBUTES, "stroke-width": strokeWidth })
     .map(([key, value]) => `${key}="${value}"`)
     .join(" ");
   return `<svg ${root}>${toMarkup(nodes)}</svg>`;
@@ -165,6 +165,9 @@ export function toAnimation(animation) {
     ]),
   };
 }
+
+/** Stroke width of a glyph's Solid variant. Kept in sync with src/create-icon.ts. */
+const GLYPH_SOLID_STROKE = "2.5";
 
 /** "arrow-right", "duo" -> "arrowRightDuo" */
 const stringName = (name, variant) => camel(`${name}-${variant}`);
@@ -203,7 +206,7 @@ function main() {
   const problems = names.flatMap((name) => {
     const icon = readIcon(name);
     return VARIANTS.flatMap((variant) =>
-      lintSvg(icon.svg[variant], variant).map(
+      lintSvg(icon.svg[variant], variant, icon.meta.kind).map(
         (problem) => `icons/${name}/${variant}.svg: ${problem}`,
       ),
     );
@@ -230,7 +233,9 @@ function main() {
     for (const variant of VARIANTS) {
       const nodes = toNodes(icon.svg[variant]);
       variants[variant] = toReactNodes(nodes);
-      const file = toSvgFile(nodes);
+      // Glyphs have no shape to fill, so their Solid variant is drawn heavier instead.
+      const glyphSolid = icon.meta.kind === "glyph" && variant === "solid";
+      const file = toSvgFile(nodes, glyphSolid ? GLYPH_SOLID_STROKE : undefined);
       writeFileSync(join(OUT, "svg", `${name}-${variant}.svg`), `${file}\n`);
       strings.push(`export const ${stringName(name, variant)} = ${JSON.stringify(file)};`);
     }
@@ -249,12 +254,18 @@ import { createIcon } from "../../create-icon";
 export const ${component} = /* @__PURE__ */ createIcon(
   "${name}",
   ${JSON.stringify(variants)},
-  ${JSON.stringify(toAnimation(icon.animation))},
+  ${JSON.stringify(toAnimation(icon.animation))},${icon.meta.kind === "glyph" ? "\n  { glyph: true }," : ""}
 );
 `,
     );
     exports.push(`export { ${component} } from "./icons/${name}";`);
-    manifest.push({ name, component, category: icon.meta.category, tags: icon.meta.tags });
+    manifest.push({
+      name,
+      component,
+      category: icon.meta.category,
+      tags: icon.meta.tags,
+      kind: icon.meta.kind ?? "shape",
+    });
   }
 
   writeFileSync(join(OUT, "index.ts"), `${HEADER}${exports.join("\n")}\n`);
