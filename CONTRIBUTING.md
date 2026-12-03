@@ -37,7 +37,7 @@ Run from the repository root:
 | `npm run deps:age`      | Checks that every locked package is at least 14 days old                                |
 | `npm run build`         | Builds the icons, then the package into `packages/iconfx/dist`                          |
 | `npm test`              | Runs the package tests (Vitest) and the script tests (`node --test`)                    |
-| `npm run typecheck`     | Type-checks the package and the contact sheet                                           |
+| `npm run typecheck`     | Type-checks the package, the contact sheet and the docs site                            |
 | `npm run lint`          | Checks formatting and lint rules with Biome                                             |
 | `npm run format`        | Applies Biome formatting and safe fixes                                                 |
 | `npm run size`          | Builds, then checks the output against the size budget                                  |
