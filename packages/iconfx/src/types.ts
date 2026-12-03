@@ -29,6 +29,12 @@ export interface IconProps
   /** Stroke width on the 24 × 24 grid. Default: `1.75`. */
   strokeWidth?: number | string;
   /**
+   * When the icon plays its animation: `"hover"` when the pointer enters it,
+   * `"click"` when it is clicked, `true` in a loop, `false` never.
+   * Nothing plays when the user prefers reduced motion. Default: `false`.
+   */
+  animate?: boolean | "hover" | "click";
+  /**
    * Accessible name. With a title the icon is announced by screen readers
    * (`role="img"`); without one it is hidden from them (`aria-hidden="true"`).
    */

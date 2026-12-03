@@ -1,4 +1,10 @@
 // Finds and reads the icon sources in icons/.
+
+/**
+ * @typedef {{ offset?: number, transform?: string, opacity?: number, easing?: string }} Keyframe
+ * @typedef {{ duration: number, easing: string, parts: Record<string, { origin?: [number, number], keyframes: Keyframe[] }> }} Animation
+ */
+
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { VARIANTS } from "./lint.mjs";
@@ -30,12 +36,15 @@ export function readIcon(name, dir = ICONS_DIR) {
     VARIANTS.map((variant) => [variant, readFileSync(join(folder, `${variant}.svg`), "utf8")]),
   );
   const meta = JSON.parse(readFileSync(join(folder, "meta.json"), "utf8"));
+  const animation = JSON.parse(readFileSync(join(folder, "animation.json"), "utf8"));
   return {
     name,
     /** @type {Record<"line" | "duo" | "solid", string>} */
     svg: /** @type {any} */ (svg),
     /** @type {{ category: string, tags: string[] }} */
     meta,
+    /** @type {Animation} */
+    animation,
   };
 }
 

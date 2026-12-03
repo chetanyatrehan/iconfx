@@ -5,8 +5,17 @@ import {
   forwardRef,
   type ReactElement,
   type RefAttributes,
+  useCallback,
+  useEffect,
   useId,
+  useRef,
 } from "react";
+import {
+  type IconAnimation,
+  playAnimation,
+  prefersReducedMotion,
+  REDUCED_MOTION,
+} from "./animation";
 import type { IconNode, IconProps, IconVariant } from "./types";
 
 /** Stands in for the accent colour in generated icon data. Kept in sync with scripts/build-icons.mjs. */
@@ -49,10 +58,12 @@ const pascal = (name: string) =>
  *
  * @param name kebab-case icon name, such as `"arrow-right"`
  * @param variants the icon's elements for each variant
+ * @param animation the icon's animation, played by the `animate` prop
  */
 export function createIcon(
   name: string,
   variants: Readonly<Record<IconVariant, readonly IconNode[]>>,
+  animation?: IconAnimation,
 ): IconComponent {
   const prepared: Record<IconVariant, Prepared[]> = {
     line: prepare(variants.line),
@@ -68,15 +79,68 @@ export function createIcon(
       color = "currentColor",
       accent,
       strokeWidth = 1.75,
+      animate = false,
       title,
       className,
       style,
       children,
+      onPointerEnter,
+      onClick,
       ...rest
     },
     ref,
   ) {
     const titleId = useId();
+    const svg = useRef<SVGSVGElement | null>(null);
+    const running = useRef<Animation[]>([]);
+
+    // Keeps our own reference to the <svg> and still fills the caller's ref.
+    const setRef = useCallback(
+      (node: SVGSVGElement | null) => {
+        svg.current = node;
+        if (typeof ref === "function") ref(node);
+        else if (ref) ref.current = node;
+      },
+      [ref],
+    );
+
+    const stop = useCallback(() => {
+      for (const current of running.current) current.cancel();
+      running.current = [];
+    }, []);
+
+    /** Plays one run. A hover does not restart a run that is still going; a click does. */
+    const play = useCallback(
+      (restart: boolean) => {
+        if (!svg.current || !animation || prefersReducedMotion()) return;
+        if (!restart && running.current.some((current) => current.playState === "running")) return;
+        stop();
+        running.current = playAnimation(svg.current, animation, false);
+      },
+      [stop],
+    );
+
+    // animate={true}: loop with a pause, and stop at once if reduced motion is switched on.
+    // biome-ignore lint/correctness/useExhaustiveDependencies: variant is a dependency on purpose, so the loop restarts on the new variant's elements.
+    useEffect(() => {
+      if (animate !== true || !animation || !svg.current) return;
+      const element = svg.current;
+      const media =
+        typeof window.matchMedia === "function" ? window.matchMedia(REDUCED_MOTION) : null;
+      const start = () => {
+        stop();
+        if (!media?.matches) running.current = playAnimation(element, animation, true);
+      };
+      start();
+      media?.addEventListener("change", start);
+      return () => {
+        media?.removeEventListener("change", start);
+        stop();
+      };
+    }, [animate, variant, stop]);
+
+    useEffect(() => stop, [stop]);
+
     const hasTitle = title !== undefined && title !== "";
     // A label passed directly also makes the icon meaningful to screen readers.
     const labelled =
@@ -106,8 +170,22 @@ export function createIcon(
         className: className ? `iconfx iconfx-${name} ${className}` : `iconfx iconfx-${name}`,
         ...a11y,
         ...rest,
+        onPointerEnter:
+          animate === "hover"
+            ? (event: Parameters<NonNullable<typeof onPointerEnter>>[0]) => {
+                onPointerEnter?.(event);
+                play(false);
+              }
+            : onPointerEnter,
+        onClick:
+          animate === "click"
+            ? (event: Parameters<NonNullable<typeof onClick>>[0]) => {
+                onClick?.(event);
+                play(true);
+              }
+            : onClick,
         style: svgStyle,
-        ref,
+        ref: setRef,
       },
       hasTitle ? createElement("title", { id: titleId }, title) : null,
       ...render(prepared[variant] ?? prepared.line),

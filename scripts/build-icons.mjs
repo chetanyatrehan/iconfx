@@ -91,7 +91,11 @@ const camel = (key) => key.replace(/-([a-z])/g, (_, letter) => letter.toUpperCas
 function toReactNodes(nodes) {
   return nodes.map(([name, attributes, children]) => {
     const props = Object.fromEntries(
-      Object.entries(attributes).map(([key, value]) => [camel(key), value]),
+      // data-* and aria-* attributes keep their dashes in React.
+      Object.entries(attributes).map(([key, value]) => [
+        /^(?:data|aria)-/.test(key) ? key : camel(key),
+        value,
+      ]),
     );
     return children ? [name, props, toReactNodes(children)] : [name, props];
   });
@@ -115,10 +119,14 @@ function toMarkup(nodes) {
       /** @type {string[]} */
       const style = [];
       for (const [key, value] of Object.entries(attributes)) {
+        // Part names only matter to the React animation, so plain SVG leaves them out.
+        if (key === "data-part") continue;
         if (value === ACCENT) style.push(`${key}:${ACCENT_PAINT}`);
         else parts.push(`${key}="${escapeAttribute(value)}"`);
       }
       if (style.length > 0) parts.push(`style="${escapeAttribute(style.join(";"))}"`);
+      // A group that only named an animation part has nothing left to say.
+      if (name === "g" && parts.length === 0 && children) return toMarkup(children);
       const open = `<${name}${parts.length > 0 ? ` ${parts.join(" ")}` : ""}`;
       return children ? `${open}>${toMarkup(children)}</${name}>` : `${open}/>`;
     })
@@ -134,6 +142,28 @@ export function toSvgFile(nodes) {
     .map(([key, value]) => `${key}="${value}"`)
     .join(" ");
   return `<svg ${root}>${toMarkup(nodes)}</svg>`;
+}
+
+/**
+ * Prepares animation.json for the runtime: every keyframe gets an explicit
+ * offset and easing, and each part's origin becomes a CSS transform-origin in
+ * grid units ("12px 2.5px"), which SVG resolves against the 24 × 24 viewBox.
+ *
+ * @param {import("./lib/icons.mjs").Animation} animation
+ */
+export function toAnimation(animation) {
+  return {
+    duration: animation.duration,
+    parts: Object.entries(animation.parts).map(([name, { origin, keyframes }]) => [
+      name,
+      origin ? `${origin[0]}px ${origin[1]}px` : null,
+      keyframes.map((frame, index) => ({
+        ...frame,
+        offset: frame.offset ?? index / (keyframes.length - 1),
+        easing: frame.easing ?? animation.easing,
+      })),
+    ]),
+  };
 }
 
 /** "arrow-right", "duo" -> "arrowRightDuo" */
@@ -181,10 +211,20 @@ function main() {
 
     writeFileSync(
       join(OUT, "icons", `${name}.ts`),
-      `${HEADER}import { createIcon } from "../../create-icon";
+      `${HEADER}
+// Icons animate in the browser, so in React Server Components setups (such as
+// the Next.js App Router) they are client components. Server components can
+// still import and render them.
+"use client";
+
+import { createIcon } from "../../create-icon";
 
 /** The "${name}" icon. Category: ${icon.meta.category}. */
-export const ${component} = /* @__PURE__ */ createIcon("${name}", ${JSON.stringify(variants)});
+export const ${component} = /* @__PURE__ */ createIcon(
+  "${name}",
+  ${JSON.stringify(variants)},
+  ${JSON.stringify(toAnimation(icon.animation))},
+);
 `,
     );
     exports.push(`export { ${component} } from "./icons/${name}";`);

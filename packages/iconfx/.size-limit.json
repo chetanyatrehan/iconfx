@@ -4,21 +4,21 @@
     "path": "dist/index.js",
     "import": "{ BellIcon }",
     "ignore": ["react"],
-    "limit": "1 kB"
+    "limit": "1.75 kB"
   },
   {
     "name": "One icon (direct import)",
     "path": "dist/icons/bell.js",
     "import": "{ BellIcon }",
     "ignore": ["react"],
-    "limit": "1 kB"
+    "limit": "1.75 kB"
   },
   {
     "name": "All icons",
     "path": "dist/index.js",
     "import": "*",
     "ignore": ["react"],
-    "limit": "1.6 kB"
+    "limit": "2.7 kB"
   },
   {
     "name": "One raw SVG string",
