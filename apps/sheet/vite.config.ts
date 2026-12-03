@@ -13,5 +13,14 @@ export default defineConfig({
       { find: /^iconfx-manifest$/, replacement: library("src/generated/manifest.ts") },
     ],
   },
-  build: { target: "es2022" },
+  build: {
+    target: "es2022",
+    rollupOptions: {
+      onwarn(warning, warn) {
+        // The icons are marked "use client" for React Server Components; it does not matter here.
+        if (warning.code === "MODULE_LEVEL_DIRECTIVE") return;
+        warn(warning);
+      },
+    },
+  },
 });
