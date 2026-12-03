@@ -11,6 +11,17 @@
     color: #1f2226;
   }
 </style>
+<!--
+  Page switches: when the pointer rests on a link to another page of the site,
+  the browser loads that page in the background, so the click opens it at once.
+  Browsers without speculation rules ignore this.
+-->
+<script type="speculationrules">
+  {
+    "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }],
+    "prerender": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }]
+  }
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
