@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>iconfx · Icons that move</title>
+    <meta
+      name="description"
+      content="120 React icons drawn from scratch on a 24 × 24 grid, in Line, Duo and Solid. Each one has its own animation. Tree-shakable, typed, zero dependencies."
+    />
+    <!-- partial:head -->
+    <link rel="stylesheet" href="/src/styles/home.css" />
+    <script type="module" src="/src/pages/home.tsx"></script>
+  </head>
+  <body data-page="index">
+    <!-- partial:header -->
+
+    <main id="main">
+      <section class="hero container">
+        <div class="hero-copy">
+          <p class="note">Sheet 01 · iconfx · 120 icons · 3 variants</p>
+          <h1 class="hero-title">Icons that <span>move.</span></h1>
+          <p class="hero-lead">
+            iconfx is a React icon library drawn from scratch. Every icon sits on the same 24 × 24
+            grid, comes in Line, Duo and Solid, and has an animation of its own: the bell swings, the
+            heart beats, the door opens.
+          </p>
+          <div class="install">
+            <code id="install-command">npm i @chetanyatrehan/iconfx</code>
+            <button class="copy-button" type="button" data-copy="install-command">Copy</button>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="/icons/">Browse 120 icons →</a>
+            <a class="button" href="/docs/">Read the docs</a>
+          </div>
+        </div>
+
+        <figure class="stage-wrap">
+          <figcaption class="note stage-caption">
+            <span><span class="note-accent">PL.011</span> · bell · construction</span>
+            <button class="replay" type="button" id="replay">Replay ↻</button>
+          </figcaption>
+          <svg
+            class="stage is-playing"
+            id="stage"
+            viewBox="-4 -4 32 32"
+            role="img"
+            aria-label="The bell icon being drawn: grid, keyline, strokes, tint, then it rings"
+          >
+            <path
+              class="c-grid"
+              pathLength="1"
+              d="M0 0v24M1 0v24M2 0v24M3 0v24M4 0v24M5 0v24M6 0v24M7 0v24M8 0v24M9 0v24M10 0v24M11 0v24M12 0v24M13 0v24M14 0v24M15 0v24M16 0v24M17 0v24M18 0v24M19 0v24M20 0v24M21 0v24M22 0v24M23 0v24M24 0v24M0 0h24M0 1h24M0 2h24M0 3h24M0 4h24M0 5h24M0 6h24M0 7h24M0 8h24M0 9h24M0 10h24M0 11h24M0 12h24M0 13h24M0 14h24M0 15h24M0 16h24M0 17h24M0 18h24M0 19h24M0 20h24M0 21h24M0 22h24M0 23h24M0 24h24"
+            />
+            <rect class="c-live" x="2" y="2" width="20" height="20" />
+            <circle class="c-key" pathLength="1" cx="12" cy="12" r="10" />
+            <g class="c-dims">
+              <path d="M0 -2h24M0 -2.6v1.2M24 -2.6v1.2M-2 0v24M-2.6 0h1.2M-2.6 24h1.2" />
+              <text x="12" y="-2.6">24</text>
+              <text x="-2.6" y="12" transform="rotate(-90 -2.6 12)">24</text>
+              <text class="c-label" x="12" y="26.6">live area 20 · keyline r 10 · stroke 1.75</text>
+            </g>
+            <g class="c-bell">
+              <path class="c-tint" d="M6 10.5a6 6 0 0 1 12 0V15l1.5 2.5h-15L6 15Z" />
+              <path class="c-draw" pathLength="1" d="M6 10.5a6 6 0 0 1 12 0V15l1.5 2.5h-15L6 15Z" />
+              <path class="c-draw c-draw-late" pathLength="1" d="M12 2.5v2" />
+            </g>
+            <path class="c-draw c-draw-late c-clapper" pathLength="1" d="M10 20a2 2 0 0 0 4 0" />
+            <circle class="c-dot" cx="19.5" cy="4" r="2" />
+          </svg>
+        </figure>
+      </section>
+
+      <section class="container" aria-label="iconfx in numbers">
+        <div class="figures">
+        <div><span class="figure">120</span><span class="note">icons, each drawn from scratch</span></div>
+        <div><span class="figure">3</span><span class="note">variants: Line, Duo, Solid</span></div>
+        <div><span class="figure">1.6 kB</span><span class="note">for one icon with its animation</span></div>
+        <div><span class="figure">0</span><span class="note">runtime dependencies</span></div>
+        </div>
+      </section>
+
+      <section class="section container">
+        <div class="section-head">
+          <p class="note">02 · Variants</p>
+          <h2>Three weights, one skeleton.</h2>
+          <p class="muted">
+            Line is the plain drawing. Duo adds a soft tint and exactly one accent detail. Solid fills
+            the shape and cuts real holes, so it works on any background.
+          </p>
+        </div>
+        <div id="weights" class="weights"></div>
+      </section>
+
+      <section class="section container">
+        <div class="section-head">
+          <p class="note">03 · Motion</p>
+          <h2>Every icon moves its own way.</h2>
+          <p class="muted">
+            Set <code>animate</code> to <code>"hover"</code>, <code>"click"</code> or
+            <code>true</code>. Only <code>transform</code> and <code>opacity</code> change, and nothing
+            moves for people who turned on reduced motion.
+          </p>
+        </div>
+        <div id="motion" class="motion"></div>
+      </section>
+
+      <section class="section container">
+        <div class="section-head">
+          <p class="note">04 · Process</p>
+          <h2>Drawn by rules, checked by a machine.</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="note note-accent">Step 1</span>
+            <h3>Draw on the grid</h3>
+            <p class="muted">Each icon is three SVG files on a 24 × 24 grid with 2 of padding and a 1.75 stroke.</p>
+          </li>
+          <li>
+            <span class="note note-accent">Step 2</span>
+            <h3>Lint every line</h3>
+            <p class="muted">A linter fails the build on a wrong colour, a stray transform or a point outside the live area.</p>
+          </li>
+          <li>
+            <span class="note note-accent">Step 3</span>
+            <h3>Generate the code</h3>
+            <p class="muted">SVGO cleans the files, then a script writes one React module and one raw SVG per icon.</p>
+          </li>
+          <li>
+            <span class="note note-accent">Step 4</span>
+            <h3>Review the proof</h3>
+            <p class="muted">Every batch is checked at 16 to 96 px, light and dark, with the grid on, before it ships.</p>
+          </li>
+        </ol>
+        <div class="cta">
+          <a class="button button-primary" href="/icons/">Browse the catalogue →</a>
+          <a class="button" href="/docs/#install">Install</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- partial:footer -->
+  </body>
+</html>
