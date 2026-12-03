@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
 import { manifest } from "../src/generated/manifest";
 import * as icons from "../src/index";
-import { BellIcon, type IconProps, SearchIcon } from "../src/index";
+import { ArrowRightIcon, BellIcon, type IconProps, SearchIcon } from "../src/index";
 
 // React warns when act() is used outside a test environment it recognises.
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -145,5 +145,31 @@ describe("accessibility", () => {
     expect(svg.getAttribute("role")).toBe("img");
     expect(svg.getAttribute("aria-hidden")).toBeNull();
     expect(svg.getAttribute("aria-label")).toBe("Search");
+  });
+});
+
+describe("glyph icons", () => {
+  it("draw Solid with a heavier stroke, in proportion to strokeWidth", () => {
+    expect(mount({ variant: "solid" }, ArrowRightIcon).getAttribute("stroke-width")).toBe("2.5");
+    expect(mount({ variant: "line" }, ArrowRightIcon).getAttribute("stroke-width")).toBe("1.75");
+    expect(
+      mount({ variant: "solid", strokeWidth: 2 }, ArrowRightIcon).getAttribute("stroke-width"),
+    ).toBe("2.857");
+  });
+
+  it("leave icons with a shape at the normal stroke in Solid", () => {
+    expect(mount({ variant: "solid" }).getAttribute("stroke-width")).toBe("1.75");
+  });
+
+  it("colour only the head in Duo", () => {
+    const svg = mount({ variant: "duo" }, ArrowRightIcon);
+    expect(svg.querySelectorAll("[style]")).toHaveLength(1);
+    expect(svg.querySelector("[fill-opacity]")).toBeNull();
+  });
+
+  it("are marked as glyphs in the manifest", () => {
+    const kinds = Object.fromEntries(manifest.map(({ name, kind }) => [name, kind]));
+    expect(kinds["arrow-right"]).toBe("glyph");
+    expect(kinds.bell).toBe("shape");
   });
 });
