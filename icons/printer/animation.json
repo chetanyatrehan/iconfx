@@ -1,0 +1,26 @@
+{
+  "duration": 900,
+  "easing": "ease-in-out",
+  "parts": {
+    "paper": {
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.3,
+          "transform": "translateY(-2.5px)"
+        },
+        {
+          "offset": 0.7,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}

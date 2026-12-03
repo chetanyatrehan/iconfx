@@ -1,0 +1,27 @@
+{
+  "duration": 800,
+  "easing": "ease-in-out",
+  "parts": {
+    "screen": {
+      "origin": [12, 16.5],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.3,
+          "transform": "scale(0.94)"
+        },
+        {
+          "offset": 0.6,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}

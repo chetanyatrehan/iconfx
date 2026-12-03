@@ -1,0 +1,95 @@
+{
+  "duration": 1000,
+  "easing": "ease-in-out",
+  "parts": {
+    "bar-1": {
+      "keyframes": [
+        {
+          "offset": 0,
+          "opacity": 1
+        },
+        {
+          "offset": 0.12,
+          "opacity": 0.15
+        },
+        {
+          "offset": 0.3,
+          "opacity": 1
+        },
+        {
+          "offset": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    "bar-2": {
+      "keyframes": [
+        {
+          "offset": 0,
+          "opacity": 1
+        },
+        {
+          "offset": 0.15,
+          "opacity": 1
+        },
+        {
+          "offset": 0.27,
+          "opacity": 0.15
+        },
+        {
+          "offset": 0.44999999999999996,
+          "opacity": 1
+        },
+        {
+          "offset": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    "bar-3": {
+      "keyframes": [
+        {
+          "offset": 0,
+          "opacity": 1
+        },
+        {
+          "offset": 0.3,
+          "opacity": 1
+        },
+        {
+          "offset": 0.42,
+          "opacity": 0.15
+        },
+        {
+          "offset": 0.6,
+          "opacity": 1
+        },
+        {
+          "offset": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    "battery": {
+      "origin": [11, 12],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.25,
+          "transform": "scale(0.94)"
+        },
+        {
+          "offset": 0.5,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}

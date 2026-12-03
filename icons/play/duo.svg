@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <g data-part="play">
+    <path d="M6.5 4.5v15l12-7.5Z" data-fx="tint" fill="currentColor" fill-opacity=".16" stroke="none"/>
+    <path d="M6.5 4.5v15" data-fx="accent"/>
+    <path d="M6.5 19.5 18.5 12l-12-7.5"/>
+  </g>
+</svg>

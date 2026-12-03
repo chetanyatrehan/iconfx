@@ -1,0 +1,47 @@
+{
+  "duration": 700,
+  "easing": "ease-in-out",
+  "parts": {
+    "space": {
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.15,
+          "transform": "translateY(1px)"
+        },
+        {
+          "offset": 0.3,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    },
+    "board": {
+      "origin": [12, 12],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.2,
+          "transform": "scale(0.95)"
+        },
+        {
+          "offset": 0.45,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "duration": 1100,
+  "easing": "ease-in-out",
+  "parts": {
+    "dot": {
+      "keyframes": [
+        {
+          "offset": 0,
+          "opacity": 1
+        },
+        {
+          "offset": 0.12,
+          "opacity": 0.15
+        },
+        {
+          "offset": 0.3,
+          "opacity": 1
+        },
+        {
+          "offset": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    "arc-1": {
+      "keyframes": [
+        {
+          "offset": 0,
+          "opacity": 1
+        },
+        {
+          "offset": 0.1,
+          "opacity": 1
+        },
+        {
+          "offset": 0.22,
+          "opacity": 0.15
+        },
+        {
+          "offset": 0.4,
+          "opacity": 1
+        },
+        {
+          "offset": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    "arc-2": {
+      "keyframes": [
+        {
+          "offset": 0,
+          "opacity": 1
+        },
+        {
+          "offset": 0.2,
+          "opacity": 1
+        },
+        {
+          "offset": 0.32,
+          "opacity": 0.15
+        },
+        {
+          "offset": 0.5,
+          "opacity": 1
+        },
+        {
+          "offset": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    "arc-3": {
+      "keyframes": [
+        {
+          "offset": 0,
+          "opacity": 1
+        },
+        {
+          "offset": 0.3,
+          "opacity": 1
+        },
+        {
+          "offset": 0.42,
+          "opacity": 0.15
+        },
+        {
+          "offset": 0.6,
+          "opacity": 1
+        },
+        {
+          "offset": 1,
+          "opacity": 1
+        }
+      ]
+    }
+  }
+}

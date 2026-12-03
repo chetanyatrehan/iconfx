@@ -1,0 +1,35 @@
+{
+  "duration": 900,
+  "easing": "ease-in-out",
+  "parts": {
+    "capsule": {
+      "origin": [12, 8.5],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.2,
+          "transform": "scale(1.08)"
+        },
+        {
+          "offset": 0.35,
+          "transform": "scale(0.97)"
+        },
+        {
+          "offset": 0.5,
+          "transform": "scale(1.05)"
+        },
+        {
+          "offset": 0.7,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}
