@@ -40,24 +40,27 @@ html {
 body {
   margin: 0;
   background-color: var(--bg);
-  /* A faint drafting grid behind every page. */
-  background-image:
-    linear-gradient(var(--rule) 1px, transparent 1px),
-    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
-  background-size: 48px 48px;
-  background-position: -1px -1px;
-  background-attachment: fixed;
   color: var(--ink);
   font: 400 16px / 1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 
-@supports (background: color-mix(in srgb, red, blue)) {
-  body {
-    background-image:
-      linear-gradient(color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px);
-  }
+/*
+ * A faint drafting grid behind every page. It sits on its own fixed layer:
+ * the browser paints it once and only moves it, instead of repainting the
+ * whole screen on every scroll, which `background-attachment: fixed` would do.
+ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(31, 34, 38, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 34, 38, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+  pointer-events: none;
 }
 
 ::selection {
