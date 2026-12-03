@@ -1,0 +1,74 @@
+{
+  "duration": 1100,
+  "easing": "ease-in-out",
+  "parts": {
+    "gust-1": {
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.2,
+          "transform": "translateX(2px)"
+        },
+        {
+          "offset": 0.4,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    },
+    "gust-2": {
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.15,
+          "transform": "none"
+        },
+        {
+          "offset": 0.35,
+          "transform": "translateX(2px)"
+        },
+        {
+          "offset": 0.55,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    },
+    "gust-3": {
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.3,
+          "transform": "none"
+        },
+        {
+          "offset": 0.5,
+          "transform": "translateX(2px)"
+        },
+        {
+          "offset": 0.7,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}

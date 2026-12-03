@@ -1,0 +1,52 @@
+{
+  "duration": 1000,
+  "easing": "ease-in-out",
+  "parts": {
+    "level": {
+      "origin": [12, 17],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.3,
+          "transform": "scaleY(0.5)"
+        },
+        {
+          "offset": 0.65,
+          "transform": "scaleY(1.1)"
+        },
+        {
+          "offset": 0.85,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    },
+    "thermometer": {
+      "origin": [12, 17],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.3,
+          "transform": "scale(1.06)"
+        },
+        {
+          "offset": 0.6,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}

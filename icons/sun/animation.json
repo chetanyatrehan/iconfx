@@ -1,0 +1,40 @@
+{
+  "duration": 1400,
+  "easing": "ease-in-out",
+  "parts": {
+    "rays": {
+      "origin": [12, 12],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "rotate(0deg)"
+        },
+        {
+          "offset": 1,
+          "transform": "rotate(360deg)"
+        }
+      ]
+    },
+    "core": {
+      "origin": [12, 12],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.5,
+          "transform": "scale(0.85)"
+        },
+        {
+          "offset": 0.9,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}

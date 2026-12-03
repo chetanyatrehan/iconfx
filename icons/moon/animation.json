@@ -1,0 +1,56 @@
+{
+  "duration": 1100,
+  "easing": "ease-in-out",
+  "parts": {
+    "moon": {
+      "origin": [12, 12],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.2,
+          "transform": "rotate(-12deg)"
+        },
+        {
+          "offset": 0.45,
+          "transform": "rotate(9deg)"
+        },
+        {
+          "offset": 0.65,
+          "transform": "rotate(-4.800000000000001deg)"
+        },
+        {
+          "offset": 0.85,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    },
+    "star": {
+      "origin": [17.5, 5],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.4,
+          "transform": "rotate(90deg) scale(1.4)"
+        },
+        {
+          "offset": 0.8,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "duration": 1200,
+  "easing": "ease-in-out",
+  "parts": {
+    "cloud": {
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.3,
+          "transform": "translateX(-1.5px)"
+        },
+        {
+          "offset": 0.65,
+          "transform": "translateX(1px)"
+        },
+        {
+          "offset": 0.9,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}
