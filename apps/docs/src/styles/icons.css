@@ -1,0 +1,233 @@
+/* ---------------------------------------------------------------- toolbar */
+.toolbar {
+  position: sticky;
+  top: var(--header);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-inline: calc(-1 * var(--gutter));
+  padding: 14px var(--gutter);
+  border-bottom: 1px solid var(--ink);
+  background: var(--bg);
+}
+
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.search {
+  flex: 1 1 240px;
+}
+
+.search input {
+  width: 100%;
+}
+
+.slider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slider input {
+  width: 110px;
+}
+
+.slider output {
+  min-width: 38px;
+  color: var(--ink);
+}
+
+.accent {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  outline: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.swatch[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+}
+
+.swatch-custom {
+  overflow: hidden;
+  background: conic-gradient(#e04b4b, #e0b84b, #4be07a, #4bb8e0, #7a4be0, #e04b9b, #e04b4b);
+}
+
+.swatch-custom input {
+  position: absolute;
+  inset: -8px;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.result-count {
+  margin: 18px 0 12px;
+}
+
+/* ---------------------------------------------------------------- plates */
+.plates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1.5px solid var(--ink);
+  border-left: 1.5px solid var(--ink);
+}
+
+.plate {
+  position: relative;
+  border-right: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+
+.plate-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 10px 10px 14px;
+  text-decoration: none;
+}
+
+.plate:hover,
+.plate:focus-within {
+  background: #f6f7f5;
+}
+
+.plate-number {
+  align-self: flex-start;
+  font-size: 10px;
+}
+
+.plate:hover .plate-number,
+.plate:focus-within .plate-number {
+  color: var(--accent);
+}
+
+.plate-figure {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-block: 14px 6px;
+  line-height: 0;
+}
+
+.plate-figure > * {
+  grid-area: 1 / 1;
+}
+
+.plate-name {
+  max-width: 100%;
+  overflow: hidden;
+  font: 500 12px var(--mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plate-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.plate:hover .plate-copy,
+.plate:focus-within .plate-copy {
+  opacity: 1;
+}
+
+.plate-copy button {
+  padding: 2px 6px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 10px var(--mono);
+  cursor: pointer;
+}
+
+.plate-copy button:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+/* The construction overlay shared by plates and the detail drawing. */
+.construction {
+  overflow: visible;
+  fill: none;
+  pointer-events: none;
+}
+
+.construction-grid {
+  stroke: var(--accent);
+  stroke-opacity: 0.35;
+  stroke-width: 0.04;
+}
+
+.construction-live {
+  stroke: var(--accent);
+  stroke-width: 0.06;
+  stroke-dasharray: 0.4 0.3;
+}
+
+.construction-key {
+  stroke: var(--accent);
+  stroke-opacity: 0.6;
+  stroke-width: 0.05;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 48px 0;
+}
+
+@media (hover: none) {
+  .plate-copy {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 860px) {
+  .toolbar {
+    position: static;
+  }
+
+  .slider input {
+    width: 90px;
+  }
+
+  .plates {
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  }
+
+  .plate-copy {
+    position: static;
+    justify-content: center;
+    padding-bottom: 10px;
+    opacity: 1;
+  }
+}
