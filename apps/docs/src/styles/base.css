@@ -683,9 +683,3 @@ thead th {
     margin-top: 112px;
   }
 }
-
-/* Shown until 1.0.0 is published; remove the [data-prerelease] notes at release. */
-.prerelease {
-  margin-top: 8px;
-  color: var(--accent);
-}
