@@ -6,7 +6,7 @@ iconfx is built in six milestones. Nothing is published to npm until milestone 5
 | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
 | M0        | Repository setup, CI, the build pipeline (SVG to optimised SVG to React components and raw SVG exports), icon guidelines, icon linter, contact sheet, 5 sample icons | Done          |
 | M1        | Animation system (Web Animations API), the 5 sample animations, reduced motion, tests                                                                                | Done          |
-| M2        | Icons 1 to 50: arrows, UI and navigation, actions. All three variants with animations, reviewed in batches                                                           | 20 of 50 done |
+| M2        | Icons 1 to 50: arrows, UI and navigation, actions. All three variants with animations, reviewed in batches                                                           | 35 of 50 done |
 | M3        | Icons 51 to 120: files, media, communication, devices, user, settings, shopping, weather, dev and tech                                                               | Planned       |
 | M4        | Documentation site with its own concept, search, customisation and copy buttons                                                                                      | Planned       |
 | M5        | Polish, per-icon and full-bundle size budgets, accessibility pass, then the 1.0.0 release                                                                            | Planned       |

@@ -37,6 +37,8 @@ import { BellIcon } from "@chetanyatrehan/iconfx";
 
 Any other SVG attribute, such as `className`, `style` or `onClick`, is passed to the `<svg>` element, and a `ref` points to it.
 
+Arrows and chevrons have no shape to fill, so they follow their own rule: in Duo only the head takes the accent colour, and Solid draws the same arrow with a heavier stroke (2.5 instead of 1.75).
+
 ### Animation
 
 Animations use the browser's Web Animations API. Each icon's keyframes live in its own module, so you only ship the animations of the icons you import, with no stylesheet to add. Only `transform` and `opacity` change, which keeps the motion smooth on busy pages. When the user has turned on "reduce motion" in their system settings, nothing plays, and a running loop stops at once.
