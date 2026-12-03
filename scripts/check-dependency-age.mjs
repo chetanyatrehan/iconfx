@@ -29,7 +29,7 @@ for (let i = 0; i < list.length; i += 20) {
   await Promise.all(
     list.slice(i, i + 20).map(async ({ name, version }) => {
       try {
-        const response = await fetch(`https://registry.npmjs.org/${name.replace("/", "%2f")}`);
+        const response = await fetch(`https://registry.npmjs.org/${name.replaceAll("/", "%2f")}`);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const published = (await response.json()).time?.[version];
         if (!published) throw new Error("no publish date");
