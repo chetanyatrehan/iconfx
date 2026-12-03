@@ -1,0 +1,29 @@
+[
+  {
+    "name": "One icon (tree-shaken)",
+    "path": "dist/index.js",
+    "import": "{ BellIcon }",
+    "ignore": ["react"],
+    "limit": "1 kB"
+  },
+  {
+    "name": "One icon (direct import)",
+    "path": "dist/icons/bell.js",
+    "import": "{ BellIcon }",
+    "ignore": ["react"],
+    "limit": "1 kB"
+  },
+  {
+    "name": "All icons",
+    "path": "dist/index.js",
+    "import": "*",
+    "ignore": ["react"],
+    "limit": "1.6 kB"
+  },
+  {
+    "name": "One raw SVG string",
+    "path": "dist/strings.js",
+    "import": "{ bellLine }",
+    "limit": "250 B"
+  }
+]
