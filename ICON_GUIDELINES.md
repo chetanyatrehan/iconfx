@@ -1,6 +1,6 @@
 # Icon guidelines
 
-Every iconfx icon follows these rules, so 150 icons drawn at different times still look like one family. Rules marked **(linted)** are checked by `npm run icons:lint`, which fails CI when an icon breaks them. The rest are checked by eye on the contact sheet (`npm run sheet:dev`).
+Every iconfx icon follows these rules, so icons drawn at different times still look like one family. Rules marked **(linted)** are checked by `npm run icons:lint`, which fails CI when an icon breaks them. The rest are checked by eye on the contact sheet (`npm run sheet:dev`).
 
 All icons are drawn from scratch for this project. Never copy, trace or adapt path data from another icon set (Lucide, Tabler, Iconsax, Phosphor, Heroicons, Material or any other). Only the common metaphor is shared: a bell is a bell.
 
