@@ -1,0 +1,87 @@
+name: Release
+
+# Stages a new version on npm when a version tag such as v1.0.1 is pushed.
+#
+# - Authentication uses npm Trusted Publishing (OpenID Connect), so no npm
+#   token is stored in the repository or its secrets.
+# - The version is staged, not published: it goes live only after a maintainer
+#   approves it on npmjs.com with two-factor authentication. A compromised
+#   workflow or GitHub account therefore cannot release on its own.
+# - npm adds a provenance statement linking the version to this workflow run
+#   and commit. Provenance needs a public repository.
+#
+# Trusted Publishing can only be set up for a package that already exists on
+# npm, so the first version (1.0.0) is published by hand. See CONTRIBUTING.md.
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Stage on npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The npm Trusted Publisher is limited to this environment, which can also
+    # require a manual approval before the job starts.
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # lets npm verify that this workflow is the publisher
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Node 24 ships npm 11, which supports Trusted Publishing and staging.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Check that npm supports staged publishing (11.15.0 or newer)
+        run: |
+          node -e '
+            const [major, minor] = process.argv[1].split(".").map(Number);
+            if (major < 11 || (major === 11 && minor < 15)) {
+              console.error(`npm ${process.argv[1]} is too old`);
+              process.exit(1);
+            }
+          ' "$(npm --version)"
+
+      - name: Check that the tag matches the package version
+        run: |
+          version="$(node -p 'require("./packages/iconfx/package.json").version')"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package version $version"
+            exit 1
+          fi
+
+      - name: Install (exact lockfile, no install scripts)
+        run: npm ci
+
+      - name: Verify registry signatures
+        run: npm audit signatures
+
+      - name: Lint, typecheck and test
+        run: |
+          npx biome ci .
+          npm run icons:lint
+          npm run typecheck
+          npm test
+
+      - name: Build and check the size budget
+        run: npm run size
+
+      - name: Check the files that will be published
+        run: npm run pack:check
+
+      # Approve the staged version on npmjs.com to make it public.
+      - name: Stage with provenance
+        run: npm stage publish -w packages/iconfx --provenance --access public

@@ -23,7 +23,8 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "changeset": "changeset",
-    "readme:npm": "node scripts/build-npm-readme.mjs"
+    "readme:npm": "node scripts/build-npm-readme.mjs",
+    "pack:check": "node scripts/check-pack.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
