@@ -1,0 +1,38 @@
+// Checks every icon in icons/ against ICON_GUIDELINES.md.
+// Exits with code 1 when any icon breaks a rule, which fails CI.
+// Run from the repository root: npm run icons:lint
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { ICONS_DIR, listIcons } from "./lib/icons.mjs";
+import { lintFolder, lintMeta, lintSvg, VARIANTS } from "./lib/lint.mjs";
+
+const names = listIcons();
+let failures = 0;
+
+for (const name of names) {
+  const folder = join(ICONS_DIR, name);
+  const files = readdirSync(folder);
+  const problems = lintFolder(name, files).map((problem) => `icons/${name}: ${problem}`);
+
+  if (files.includes("meta.json")) {
+    const meta = readFileSync(join(folder, "meta.json"), "utf8");
+    problems.push(...lintMeta(meta).map((problem) => `icons/${name}/meta.json: ${problem}`));
+  }
+  for (const variant of VARIANTS) {
+    const file = `${variant}.svg`;
+    if (!files.includes(file)) continue;
+    const source = readFileSync(join(folder, file), "utf8");
+    problems.push(
+      ...lintSvg(source, variant).map((problem) => `icons/${name}/${file}: ${problem}`),
+    );
+  }
+
+  for (const problem of problems) console.error(problem);
+  failures += problems.length;
+}
+
+if (failures > 0) {
+  console.error(`\n${failures} problem${failures === 1 ? "" : "s"} in ${names.length} icons`);
+  process.exit(1);
+}
+console.log(`${names.length} icons checked, no problems`);

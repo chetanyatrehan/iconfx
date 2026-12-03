@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!.changeset/*.md"]
+    "includes": ["**", "!.changeset/*.md", "!icons/**/*.svg"]
   },
   "formatter": {
     "indentStyle": "space",
