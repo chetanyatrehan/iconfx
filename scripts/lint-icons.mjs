@@ -14,9 +14,15 @@ for (const name of names) {
   const files = readdirSync(folder);
   const problems = lintFolder(name, files).map((problem) => `icons/${name}: ${problem}`);
 
+  let kind = "shape";
   if (files.includes("meta.json")) {
     const meta = readFileSync(join(folder, "meta.json"), "utf8");
     problems.push(...lintMeta(meta).map((problem) => `icons/${name}/meta.json: ${problem}`));
+    try {
+      kind = JSON.parse(meta).kind ?? "shape";
+    } catch {
+      // Reported by lintMeta.
+    }
   }
   /** @type {Record<string, Set<string>>} */
   const partsByVariant = {};
@@ -26,7 +32,7 @@ for (const name of names) {
     const source = readFileSync(join(folder, file), "utf8");
     partsByVariant[variant] = partsOf(source);
     problems.push(
-      ...lintSvg(source, variant).map((problem) => `icons/${name}/${file}: ${problem}`),
+      ...lintSvg(source, variant, kind).map((problem) => `icons/${name}/${file}: ${problem}`),
     );
   }
 

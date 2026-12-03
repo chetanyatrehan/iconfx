@@ -233,3 +233,31 @@ describe("lintAnimation", () => {
     has(lintAnimation(animation().replace("[12, 3]", "[30, 3]"), parts), "origin must be");
   });
 });
+
+describe("glyph icons", () => {
+  const head = '<path d="M13.5 5.5 20 12l-6.5 6.5" data-fx="accent"/>';
+
+  it("have no tint in Duo, only the accent head", () => {
+    assert.deepEqual(lintSvg(svg(`<path d="M4 12h16"/>${head}`), "duo", "glyph"), []);
+    const tinted = svg(
+      `<circle cx="12" cy="12" r="8" data-fx="tint" fill="currentColor" fill-opacity=".16"/>${head}`,
+    );
+    has(lintSvg(tinted, "duo", "glyph"), "is a glyph, so it has no tint");
+  });
+
+  it("need no fill in Solid, and may not have one", () => {
+    assert.deepEqual(lintSvg(svg('<path d="M4 12h16"/>'), "solid", "glyph"), []);
+    has(
+      lintSvg(svg('<path d="M4 4h4v4H4Z" fill="currentColor"/>'), "solid", "glyph"),
+      "glyph icons use strokes only",
+    );
+  });
+
+  it("are marked with kind in meta.json", () => {
+    assert.deepEqual(lintMeta('{ "kind": "glyph", "category": "arrows", "tags": ["next"] }'), []);
+    has(
+      lintMeta('{ "kind": "shape", "category": "arrows", "tags": ["next"] }'),
+      "kind can only be",
+    );
+  });
+});

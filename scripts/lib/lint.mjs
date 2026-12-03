@@ -65,9 +65,11 @@ const PAINT_VALUES = new Set(["none", "currentColor"]);
  *
  * @param {string} source SVG source
  * @param {"line" | "duo" | "solid"} variant
+ * @param {"shape" | "glyph"} [kind] "glyph" for icons with no closed shape, such as arrows
  * @returns {string[]}
  */
-export function lintSvg(source, variant) {
+export function lintSvg(source, variant, kind = "shape") {
+  const glyph = kind === "glyph";
   /** @type {string[]} */
   const problems = [];
   let root;
@@ -149,6 +151,9 @@ export function lintSvg(source, variant) {
 
     if (variant === "line" && isFilled)
       problems.push(`${tag} is filled; Line icons use strokes only`);
+    if (glyph && isFilled && fx === undefined) {
+      problems.push(`${tag} is filled; glyph icons use strokes only`);
+    }
     if (variant !== "duo" && fx !== undefined) {
       problems.push(`${tag} has data-fx; only Duo icons have accent parts`);
     }
@@ -164,12 +169,14 @@ export function lintSvg(source, variant) {
 
   if (shapes === 0) problems.push("has no shapes");
   if (variant === "duo") {
-    if (tints === 0) problems.push('has no tint (data-fx="tint")');
+    if (glyph && tints > 0)
+      problems.push("is a glyph, so it has no tint; only its head is the accent");
+    if (!glyph && tints === 0) problems.push('has no tint (data-fx="tint")');
     if (accents !== 1) {
       problems.push(`has ${accents} accent details (data-fx="accent"); Duo needs exactly one`);
     }
   }
-  if (variant === "solid" && filled === 0) {
+  if (variant === "solid" && !glyph && filled === 0) {
     problems.push('has no filled shape (fill="currentColor")');
   }
   return problems;
@@ -241,8 +248,12 @@ export function lintMeta(source) {
   /** @type {string[]} */
   const problems = [];
   for (const key of Object.keys(meta)) {
-    if (key !== "category" && key !== "tags")
+    if (!["category", "tags", "kind"].includes(key)) {
       problems.push(`meta.json has an unknown key "${key}"`);
+    }
+  }
+  if (meta.kind !== undefined && meta.kind !== "glyph") {
+    problems.push('meta.json kind can only be "glyph" (leave it out for icons with a shape)');
   }
   if (!CATEGORIES.includes(meta.category)) {
     problems.push(`meta.json category must be one of: ${CATEGORIES.join(", ")}`);

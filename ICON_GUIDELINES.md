@@ -87,6 +87,18 @@ The main shape is filled with `currentColor`. **(linted: at least one filled sha
 - Open lines that are not part of a closed shape, such as the bell's hanger, stay plain strokes.
 - No masks. A mask needs an `id`, and two icons with the same `id` on one page break each other.
 
+### Glyphs: arrows, chevrons and other open strokes
+
+Some icons have no closed shape to tint or fill: an arrow is a line and a head. These are glyphs, marked with `"kind": "glyph"` in `meta.json`, and their variants work differently: **(linted)**
+
+| Variant | Glyph rule                                                                                                                                  |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Line    | The plain strokes, like any icon                                                                                                            |
+| Duo     | The same strokes, with no tint. The head (the part that points) is the one accent detail. A chevron is all head, so all of it is the accent |
+| Solid   | The same strokes, drawn heavier: 2.5 at the default 1.75, and in the same proportion for any `strokeWidth`. No fills                        |
+
+The shape stays identical in all three variants, so an arrow reads the same wherever it is used. In Duo, the accent head is drawn after the shaft, so the point is fully in the accent colour.
+
 ## Source files
 
 ```
@@ -119,6 +131,8 @@ Inside it: **(linted)**
   "tags": ["notification", "alert", "alarm"]
 }
 ```
+
+Glyphs add `"kind": "glyph"`.
 
 Categories: `arrows`, `ui`, `actions`, `files`, `media`, `communication`, `devices`, `user`, `settings`, `shopping`, `weather`, `dev`.
 
