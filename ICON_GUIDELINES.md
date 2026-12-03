@@ -70,6 +70,13 @@ The accent detail says something about the icon. It is never decoration for its 
 
 It fits inside a 6 × 6 box, unless it is the "part that acts". It sits where the eye expects it, usually the top right for dots and sparkles. One accent element may contain several subpaths, such as two speed lines, as long as they read as one detail.
 
+Duo has to line up exactly, edge to edge, or the two colours show every small error:
+
+- **The tint follows the centre line of the strokes around it.** Reuse the outline's own path where you can (the bell, the heart). When the tint is a separate shape (the house), trace it along the stroke centre lines, so the stroke covers its edge evenly on every side. Never draw the tint a little inside or outside the outline.
+- **A detail that touches the outline is drawn before it**, so the main stroke covers the join. The house's door is drawn before the floor line, so its feet disappear into the floor instead of poking through it in the accent colour.
+- **A detail that stands apart keeps a visible gap of at least 1** from every other stroke: the bell's dot, the heart's sparkle.
+- **Motion lines follow the motion.** The paper plane's speed lines run parallel to its flight path, with equal lengths and an even gap.
+
 ### Solid
 
 The main shape is filled with `currentColor`. **(linted: at least one filled shape)**
@@ -89,6 +96,7 @@ icons/
     duo.svg
     solid.svg
     meta.json
+    animation.json
 ```
 
 The `svg` element is exactly: **(linted)**
@@ -100,7 +108,7 @@ The `svg` element is exactly: **(linted)**
 Inside it: **(linted)**
 
 - Allowed elements: `path`, `circle`, `ellipse`, `rect`, `line`, `polyline`, `polygon`, `g`.
-- Allowed attributes: geometry (`d`, `cx`, `cy`, `r`, `rx`, `ry`, `x`, `y`, `width`, `height`, `x1`, `y1`, `x2`, `y2`, `points`), plus `fill`, `stroke`, `fill-rule`, `fill-opacity` and `data-fx`.
+- Allowed attributes: geometry (`d`, `cx`, `cy`, `r`, `rx`, `ry`, `x`, `y`, `width`, `height`, `x1`, `y1`, `x2`, `y2`, `points`), plus `fill`, `stroke`, `fill-rule`, `fill-opacity`, `data-fx` and `data-part`.
 - Not allowed: `transform`, `style`, `class`, `id`, `opacity`, `stroke-width`, `mask`, `clip-path`, `filter`, gradients, `<text>`, `<image>`, `<use>`.
 
 `meta.json`: **(linted)**
@@ -114,6 +122,46 @@ Inside it: **(linted)**
 
 Categories: `arrows`, `ui`, `actions`, `files`, `media`, `communication`, `devices`, `user`, `settings`, `shopping`, `weather`, `dev`.
 
+## Animation
+
+Every icon has one short animation that shows what the object does: the bell swings, the heart beats, the door opens, the plane flies off and comes back. It plays on hover, on click or in a loop (the `animate` prop), and never when the user prefers reduced motion.
+
+### Parts
+
+Mark each moving piece with `data-part`, in kebab-case. When several shapes move together, wrap them in one `<g data-part="...">`. Each name appears once per file. **(linted)**
+
+The same part has the same name in all three variants, so the animation is written once. A variant may leave a part out: Solid has no separate door, and only Duo has the bell's dot. Every variant must have at least one animated part. **(linted)**
+
+### animation.json
+
+```json
+{
+  "duration": 1000,
+  "easing": "ease-in-out",
+  "parts": {
+    "bell": {
+      "origin": [12, 2.5],
+      "keyframes": [
+        { "offset": 0, "transform": "none" },
+        { "offset": 0.15, "transform": "rotate(16deg)" },
+        { "offset": 1, "transform": "none" }
+      ]
+    }
+  }
+}
+```
+
+| Rule                                                                                                    | Why                                                                                   |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Only `transform` (translate, scale, rotate) and `opacity` **(linted)**                                  | Browsers animate both off the main thread, so a busy page does not make icons stutter |
+| `duration` from 200 to 2000 ms **(linted)**; aim for 700 to 1100                                        | Long enough to read, short enough not to distract                                     |
+| Every part ends where it starts **(linted)**                                                            | The icon always comes back to rest                                                    |
+| `origin` is a point on the 24 × 24 grid **(linted)**                                                    | The pivot: the bell swings from the top of its hanger, the door opens from its hinge  |
+| Every part in `animation.json` exists in a variant, and every `data-part` has an animation **(linted)** | No dead or missing motion                                                             |
+| `easing` per animation, or per keyframe                                                                 | `linear`, `ease`, `ease-in`, `ease-out`, `ease-in-out` or a `cubic-bezier()`          |
+
+Movement stays small. Moving parts may cross the live area for a moment, but should stay inside the 24 × 24 canvas.
+
 ## Names
 
 - Folder: kebab-case, singular, the object rather than the meaning: `arrow-right`, `credit-card`, `bell`. **(linted)**
@@ -125,6 +173,7 @@ Categories: `arrows`, `ui`, `actions`, `files`, `media`, `communication`, `devic
 
 1. Draft the three variants for a batch of about 20 icons.
 2. `npm run icons:lint` must pass.
-3. Open the contact sheet. Check every icon at 16, 24, 32 and 48 px, on light and dark, with the grid overlay on and off.
-4. Check by eye: keyline size, visual weight next to its neighbours, gaps of at least 1.5, the accent detail, and the cut-outs at 16 px.
-5. The maintainer approves the batch before it is merged.
+3. Open the contact sheet. Check every icon at 16, 24, 32, 48 and 96 px, on light and dark, with the grid overlay on and off.
+4. Check by eye: keyline size, visual weight next to its neighbours, gaps of at least 1.5, the accent detail, that the Duo tint lines up with the strokes, and the cut-outs at 16 px.
+5. Set **Animate** to Loop and watch each animation, then try Hover and Click.
+6. The maintainer approves the batch before it is merged.

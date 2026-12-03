@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { boundingBox, pathPoints } from "./geometry.mjs";
-import { lintFolder, lintMeta, lintSvg } from "./lint.mjs";
+import { lintAnimation, lintFolder, lintMeta, lintSvg, partsOf } from "./lint.mjs";
 
 const ROOT =
   '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">';
@@ -99,12 +99,21 @@ describe("lintSvg", () => {
 });
 
 describe("lintFolder", () => {
-  it("requires kebab-case names and exactly the four files", () => {
+  it("requires kebab-case names and exactly the five files", () => {
     assert.deepEqual(
-      lintFolder("arrow-right", ["line.svg", "duo.svg", "solid.svg", "meta.json"]),
+      lintFolder("arrow-right", [
+        "line.svg",
+        "duo.svg",
+        "solid.svg",
+        "meta.json",
+        "animation.json",
+      ]),
       [],
     );
-    has(lintFolder("ArrowRight", ["line.svg", "duo.svg", "solid.svg", "meta.json"]), "kebab-case");
+    has(
+      lintFolder("ArrowRight", ["line.svg", "duo.svg", "solid.svg", "meta.json", "animation.json"]),
+      "kebab-case",
+    );
     const problems = lintFolder("bell", ["line.svg", "duo.svg", "meta.json", "notes.txt"]);
     has(problems, "solid.svg is missing");
     has(problems, "notes.txt is not expected");
@@ -153,5 +162,74 @@ describe("pathPoints", () => {
   it("throws on malformed data", () => {
     assert.throws(() => pathPoints("M4 4 L"), /expected a number/);
     assert.throws(() => pathPoints("4 4"), /unexpected/);
+  });
+});
+
+describe("animation parts", () => {
+  it("accepts kebab-case part names and rejects duplicates", () => {
+    assert.deepEqual(lintSvg(svg('<g data-part="bell"><path d="M4 4h8"/></g>'), "line"), []);
+    has(lintSvg(svg('<path d="M4 4h8" data-part="Bell"/>'), "line"), "kebab-case");
+    has(
+      lintSvg(svg('<path d="M4 4h8" data-part="a"/><path d="M4 8h8" data-part="a"/>'), "line"),
+      "used twice",
+    );
+  });
+
+  it("collects the part names of a variant", () => {
+    const parts = partsOf(
+      svg('<g data-part="bell"><path d="M4 4h8"/></g><path d="M4 8h8" data-part="dot"/>'),
+    );
+    assert.deepEqual([...parts].sort(), ["bell", "dot"]);
+  });
+});
+
+describe("lintAnimation", () => {
+  const parts = {
+    line: new Set(["bell"]),
+    duo: new Set(["bell", "dot"]),
+    solid: new Set(["bell"]),
+  };
+  const frames =
+    '[{ "transform": "none" }, { "transform": "rotate(10deg)" }, { "transform": "none" }]';
+  const animation = (extra = "") =>
+    `{ "duration": 900, "easing": "ease-in-out", "parts": { "bell": { "origin": [12, 3], "keyframes": ${frames} }, "dot": { "keyframes": ${frames} }${extra} } }`;
+
+  it("accepts a valid animation", () => {
+    assert.deepEqual(lintAnimation(animation(), parts), []);
+  });
+
+  it("rejects bad timing, unknown parts and parts without an animation", () => {
+    has(lintAnimation(animation().replace("900", "5000"), parts), "duration must be");
+    has(lintAnimation(animation().replace("ease-in-out", "bouncy"), parts), "easing must be");
+    has(
+      lintAnimation(animation(`, "ghost": { "keyframes": ${frames} }`), parts),
+      '"ghost" is not used',
+    );
+    const withoutDot = animation().replace(`, "dot": { "keyframes": ${frames} }`, "");
+    has(lintAnimation(withoutDot, parts), 'data-part="dot" has no animation');
+  });
+
+  it("allows only transform and opacity, in a small set of functions", () => {
+    const layout = animation().replace('"rotate(10deg)"', '"rotate(10deg)", "width": "4px"');
+    has(lintAnimation(layout, parts), 'animates "width"');
+    const skew = animation().replace("rotate(10deg)", "skewX(10deg)");
+    has(lintAnimation(skew, parts), "may only use translate, scale and rotate");
+  });
+
+  it("requires every part to come back to rest", () => {
+    const drift = animation().replace(
+      '{ "transform": "rotate(10deg)" }, { "transform": "none" }',
+      '{ "transform": "none" }, { "transform": "rotate(10deg)" }',
+    );
+    has(lintAnimation(drift, parts), "must end where it starts");
+  });
+
+  it("checks offsets and the origin", () => {
+    const offsets = animation().replace(
+      '[{ "transform": "none" }',
+      '[{ "offset": 0.5, "transform": "none" }, { "offset": 0.2, "transform": "none" }',
+    );
+    has(lintAnimation(offsets, parts), "offset must rise");
+    has(lintAnimation(animation().replace("[12, 3]", "[30, 3]"), parts), "origin must be");
   });
 });

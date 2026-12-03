@@ -57,7 +57,7 @@ const GEOMETRY = new Set([
   "y2",
   "points",
 ]);
-const PAINT = new Set(["fill", "stroke", "fill-rule", "fill-opacity", "data-fx"]);
+const PAINT = new Set(["fill", "stroke", "fill-rule", "fill-opacity", "data-fx", "data-part"]);
 const PAINT_VALUES = new Set(["none", "currentColor"]);
 
 /**
@@ -94,6 +94,8 @@ export function lintSvg(source, variant) {
 
   let tints = 0;
   let accents = 0;
+  /** @type {Set<string>} */
+  const parts = new Set();
   let filled = 0;
   let shapes = 0;
 
@@ -124,6 +126,15 @@ export function lintSvg(source, variant) {
     if (fx !== undefined && fx !== "tint" && fx !== "accent") {
       problems.push(`${tag} has data-fx="${fx}"; only "tint" and "accent" are allowed`);
     }
+    const part = attributes["data-part"];
+    if (part !== undefined) {
+      if (!NAME.test(part))
+        problems.push(`${tag} has data-part="${part}"; part names are kebab-case`);
+      if (parts.has(part))
+        problems.push(`data-part="${part}" is used twice; wrap the shapes in one <g>`);
+      parts.add(part);
+    }
+
     if (fx === "tint") tints++;
     if (fx === "accent") accents++;
     if (isFilled && fx === undefined) filled++;
@@ -201,7 +212,7 @@ export function lintFolder(name, files) {
   /** @type {string[]} */
   const problems = [];
   if (!NAME.test(name)) problems.push("folder name must be kebab-case, such as arrow-right");
-  const expected = [...VARIANTS.map((variant) => `${variant}.svg`), "meta.json"];
+  const expected = [...VARIANTS.map((variant) => `${variant}.svg`), "meta.json", "animation.json"];
   for (const file of expected) {
     if (!files.includes(file)) problems.push(`${file} is missing`);
   }
@@ -242,5 +253,137 @@ export function lintMeta(source) {
     tags.length > 0 &&
     tags.every((tag) => typeof tag === "string" && tag.length > 0 && tag === tag.toLowerCase());
   if (!validTags) problems.push("meta.json tags must be a non-empty list of lowercase words");
+  return problems;
+}
+
+/**
+ * Returns the animation part names (data-part values) used in one SVG source.
+ *
+ * @param {string} source
+ * @returns {Set<string>}
+ */
+export function partsOf(source) {
+  /** @type {Set<string>} */
+  const parts = new Set();
+  try {
+    walk(parseSvg(source), (element) => {
+      const part = element.attributes["data-part"];
+      if (part !== undefined) parts.add(part);
+    });
+  } catch {
+    // Parse errors are reported by lintSvg.
+  }
+  return parts;
+}
+
+export const EASINGS = ["linear", "ease", "ease-in", "ease-out", "ease-in-out"];
+const CUBIC_BEZIER =
+  /^cubic-bezier\(\s*-?[\d.]+\s*,\s*-?[\d.]+\s*,\s*-?[\d.]+\s*,\s*-?[\d.]+\s*\)$/;
+const TRANSFORM =
+  /^(?:none|(?:\s*(?:translate|translateX|translateY|scale|scaleX|scaleY|rotate)\([-\d.\s,a-z]*\))+\s*)$/;
+const KEYFRAME_KEYS = new Set(["offset", "transform", "opacity", "easing"]);
+
+/** @param {unknown} value */
+const isEasing = (value) =>
+  typeof value === "string" && (EASINGS.includes(value) || CUBIC_BEZIER.test(value));
+
+/**
+ * Checks an icon's animation.json against the part names its variants use.
+ * Only transform and opacity may be animated: both run on the compositor,
+ * so the animation stays smooth even when the page is busy.
+ *
+ * @param {string} source
+ * @param {Record<string, Set<string>>} partsByVariant data-part names in each variant
+ * @returns {string[]}
+ */
+export function lintAnimation(source, partsByVariant) {
+  let animation;
+  try {
+    animation = JSON.parse(source);
+  } catch {
+    return ["animation.json is not valid JSON"];
+  }
+  if (typeof animation !== "object" || animation === null || Array.isArray(animation)) {
+    return ["animation.json must be an object"];
+  }
+  /** @type {string[]} */
+  const problems = [];
+  const say = (message) => problems.push(`animation.json: ${message}`);
+
+  for (const key of Object.keys(animation)) {
+    if (!["duration", "easing", "parts"].includes(key)) say(`unknown key "${key}"`);
+  }
+  const { duration, easing, parts } = animation;
+  if (!Number.isInteger(duration) || duration < 200 || duration > 2000) {
+    say("duration must be a whole number of milliseconds from 200 to 2000");
+  }
+  if (!isEasing(easing)) say(`easing must be one of ${EASINGS.join(", ")} or a cubic-bezier()`);
+  if (typeof parts !== "object" || parts === null || Object.keys(parts).length === 0) {
+    say("parts must name at least one animated part");
+    return problems;
+  }
+
+  const used = new Set(Object.values(partsByVariant).flatMap((set) => [...set]));
+  for (const [variant, set] of Object.entries(partsByVariant)) {
+    for (const part of set) {
+      if (!(part in parts)) problems.push(`${variant}.svg: data-part="${part}" has no animation`);
+    }
+    if (![...set].some((part) => part in parts)) say(`nothing in ${variant}.svg is animated`);
+  }
+
+  for (const [name, part] of Object.entries(parts)) {
+    const where = `part "${name}"`;
+    if (!used.has(name)) say(`${where} is not used by any variant (no data-part="${name}")`);
+    for (const key of Object.keys(part ?? {})) {
+      if (key !== "origin" && key !== "keyframes") say(`${where} has an unknown key "${key}"`);
+    }
+    const { origin, keyframes } = part ?? {};
+    const validOrigin =
+      origin === undefined ||
+      (Array.isArray(origin) &&
+        origin.length === 2 &&
+        origin.every((value) => typeof value === "number" && value >= 0 && value <= 24));
+    if (!validOrigin) say(`${where} origin must be [x, y] on the 24 × 24 grid`);
+    if (!Array.isArray(keyframes) || keyframes.length < 2) {
+      say(`${where} needs at least two keyframes`);
+      continue;
+    }
+
+    let previous = -1;
+    keyframes.forEach((frame, index) => {
+      const at = `${where} keyframe ${index + 1}`;
+      for (const key of Object.keys(frame)) {
+        if (!KEYFRAME_KEYS.has(key))
+          say(`${at} animates "${key}"; only transform and opacity are allowed`);
+      }
+      const { offset, transform, opacity } = frame;
+      if (offset !== undefined) {
+        if (typeof offset !== "number" || offset < 0 || offset > 1 || offset <= previous) {
+          say(`${at} offset must rise from 0 to 1`);
+        } else {
+          previous = offset;
+        }
+      }
+      if (
+        transform !== undefined &&
+        (typeof transform !== "string" || !TRANSFORM.test(transform))
+      ) {
+        say(`${at} transform may only use translate, scale and rotate`);
+      }
+      if (opacity !== undefined && (typeof opacity !== "number" || opacity < 0 || opacity > 1)) {
+        say(`${at} opacity must be from 0 to 1`);
+      }
+      if (frame.easing !== undefined && !isEasing(frame.easing)) say(`${at} has an unknown easing`);
+    });
+
+    const first = keyframes[0];
+    const last = keyframes[keyframes.length - 1];
+    const rest = (frame) => `${frame.transform ?? "none"}|${frame.opacity ?? 1}`;
+    if (rest(first) !== rest(last)) {
+      say(
+        `${where} must end where it starts (same transform and opacity), so the icon comes to rest`,
+      );
+    }
+  }
   return problems;
 }

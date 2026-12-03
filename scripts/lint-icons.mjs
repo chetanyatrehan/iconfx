@@ -4,7 +4,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ICONS_DIR, listIcons } from "./lib/icons.mjs";
-import { lintFolder, lintMeta, lintSvg, VARIANTS } from "./lib/lint.mjs";
+import { lintAnimation, lintFolder, lintMeta, lintSvg, partsOf, VARIANTS } from "./lib/lint.mjs";
 
 const names = listIcons();
 let failures = 0;
@@ -18,12 +18,22 @@ for (const name of names) {
     const meta = readFileSync(join(folder, "meta.json"), "utf8");
     problems.push(...lintMeta(meta).map((problem) => `icons/${name}/meta.json: ${problem}`));
   }
+  /** @type {Record<string, Set<string>>} */
+  const partsByVariant = {};
   for (const variant of VARIANTS) {
     const file = `${variant}.svg`;
     if (!files.includes(file)) continue;
     const source = readFileSync(join(folder, file), "utf8");
+    partsByVariant[variant] = partsOf(source);
     problems.push(
       ...lintSvg(source, variant).map((problem) => `icons/${name}/${file}: ${problem}`),
+    );
+  }
+
+  if (files.includes("animation.json")) {
+    const animation = readFileSync(join(folder, "animation.json"), "utf8");
+    problems.push(
+      ...lintAnimation(animation, partsByVariant).map((problem) => `icons/${name}/${problem}`),
     );
   }
 
