@@ -23,7 +23,7 @@ export interface IconProps
   color?: string;
   /**
    * Colour of the Duo tint and accent detail. Default: the `--iconfx-accent`
-   * CSS variable, or `#378ADD` when that is not set.
+   * CSS variable, or `#2453D6` when that is not set.
    */
   accent?: string;
   /** Stroke width on the 24 × 24 grid. Default: `1.75`. */

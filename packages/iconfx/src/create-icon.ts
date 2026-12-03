@@ -21,7 +21,7 @@ import type { IconNode, IconProps, IconVariant } from "./types";
 /** Stands in for the accent colour in generated icon data. Kept in sync with scripts/build-icons.mjs. */
 export const ACCENT = "$accent";
 /** Used when neither the `accent` prop nor the `--iconfx-accent` CSS variable is set. */
-export const DEFAULT_ACCENT = "#378ADD";
+export const DEFAULT_ACCENT = "#2453D6";
 /** Accent parts are painted through a style, because CSS variables in style rules work everywhere. */
 const ACCENT_PAINT = `var(--iconfx-accent, ${DEFAULT_ACCENT})`;
 /**

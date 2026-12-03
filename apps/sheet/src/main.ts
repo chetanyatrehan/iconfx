@@ -97,7 +97,7 @@ function IconRow({ entry, settings }: { entry: (typeof manifest)[number]; settin
 
 function App() {
   const [query, setQuery] = useState("");
-  const [accent, setAccent] = useState("#378ADD");
+  const [accent, setAccent] = useState("#2453D6");
   const [strokeWidth, setStrokeWidth] = useState(1.75);
   const [grid, setGrid] = useState(false);
   const [animate, setAnimate] = useState(1);

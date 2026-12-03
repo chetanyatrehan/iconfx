@@ -97,7 +97,7 @@ describe("Duo accent", () => {
       (element) => element.getAttribute("style") ?? "",
     );
     expect(painted).toHaveLength(2);
-    for (const style of painted) expect(style).toContain("var(--iconfx-accent, #378ADD)");
+    for (const style of painted) expect(style).toContain("var(--iconfx-accent, #2453D6)");
     // Without the prop the variable is left to the page's CSS.
     expect(svg.getAttribute("style")).toBeNull();
   });
@@ -110,7 +110,7 @@ describe("Duo accent", () => {
   it("contains no fixed colour in any variant", () => {
     for (const variant of ["line", "duo", "solid"] as const) {
       const markup = renderToStaticMarkup(createElement(SearchIcon, { variant }));
-      expect(markup.replaceAll("#378ADD", "")).not.toMatch(/#[0-9a-f]{3,8}\b|rgb\(|white|black/i);
+      expect(markup.replaceAll("#2453D6", "")).not.toMatch(/#[0-9a-f]{3,8}\b|rgb\(|white|black/i);
     }
   });
 });

@@ -39,7 +39,7 @@ describe("toSvgFile", () => {
   it("writes a standalone SVG with the accent as a CSS variable", () => {
     const file = toSvgFile([["path", { d: "M4 4h8", stroke: "$accent" }]]);
     assert.ok(file.startsWith('<svg xmlns="http://www.w3.org/2000/svg" width="24"'));
-    assert.ok(file.includes('style="stroke:var(--iconfx-accent, #378ADD)"'));
+    assert.ok(file.includes('style="stroke:var(--iconfx-accent, #2453D6)"'));
     assert.ok(!file.includes("$accent"));
   });
 });

@@ -22,7 +22,7 @@ const OUT = join(import.meta.dirname, "..", "packages", "iconfx", "src", "genera
 /** Stands in for the accent colour in the generated data. Kept in sync with src/create-icon.ts. */
 const ACCENT = "$accent";
 /** What the accent token becomes in raw SVG output. Kept in sync with src/create-icon.ts. */
-const ACCENT_PAINT = "var(--iconfx-accent, #378ADD)";
+const ACCENT_PAINT = "var(--iconfx-accent, #2453D6)";
 
 /** @type {import("svgo").Config} */
 const SVGO_CONFIG = {
