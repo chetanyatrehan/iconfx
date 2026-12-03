@@ -1,6 +1,6 @@
 {
   "name": "@chetanyatrehan/iconfx",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Animated React icons drawn from scratch, in Line, Duo and Solid variants. Tree-shakable, typed, zero dependencies.",
   "license": "MIT",
   "author": "Chetanya Trehan (https://github.com/chetanyatrehan)",
