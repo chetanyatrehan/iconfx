@@ -61,3 +61,6 @@ jobs:
 
       - name: Build the contact sheet
         run: npm run sheet:build
+
+      - name: Build the docs site
+        run: npm run docs:build
