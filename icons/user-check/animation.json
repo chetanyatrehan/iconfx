@@ -1,0 +1,27 @@
+{
+  "duration": 800,
+  "easing": "ease-in-out",
+  "parts": {
+    "mark": {
+      "origin": [19, 11],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.3,
+          "transform": "scale(1.25) rotate(-8deg)"
+        },
+        {
+          "offset": 0.6,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}

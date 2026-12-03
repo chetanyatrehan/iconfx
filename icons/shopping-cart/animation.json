@@ -1,0 +1,30 @@
+{
+  "duration": 900,
+  "easing": "ease-in-out",
+  "parts": {
+    "cart": {
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.3,
+          "transform": "translateX(2px)"
+        },
+        {
+          "offset": 0.55,
+          "transform": "translateX(-1px)"
+        },
+        {
+          "offset": 0.75,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}

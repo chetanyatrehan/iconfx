@@ -1,0 +1,47 @@
+{
+  "duration": 800,
+  "easing": "ease-in-out",
+  "parts": {
+    "pocket": {
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.3,
+          "transform": "translateX(-1.5px)"
+        },
+        {
+          "offset": 0.6,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    },
+    "wallet": {
+      "origin": [12, 13.5],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.3,
+          "transform": "scale(0.94)"
+        },
+        {
+          "offset": 0.6,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}

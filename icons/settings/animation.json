@@ -1,0 +1,19 @@
+{
+  "duration": 1400,
+  "easing": "ease-in-out",
+  "parts": {
+    "gear": {
+      "origin": [12, 12],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "rotate(0deg)"
+        },
+        {
+          "offset": 1,
+          "transform": "rotate(360deg)"
+        }
+      ]
+    }
+  }
+}
