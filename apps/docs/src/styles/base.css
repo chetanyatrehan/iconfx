@@ -37,9 +37,9 @@ html {
   scroll-padding-top: 120px;
 }
 
+/* No background on body: the page colour is on html, so the grid layer below shows through. */
 body {
   margin: 0;
-  background-color: var(--bg);
   color: var(--ink);
   font: 400 16px / 1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
