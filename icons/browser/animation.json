@@ -1,0 +1,51 @@
+{
+  "duration": 900,
+  "easing": "ease-in-out",
+  "parts": {
+    "window": {
+      "origin": [12, 12],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.3,
+          "transform": "scale(0.9)"
+        },
+        {
+          "offset": 0.6,
+          "transform": "scale(1.04)"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    },
+    "lights": {
+      "keyframes": [
+        {
+          "offset": 0,
+          "opacity": 1
+        },
+        {
+          "offset": 0.25,
+          "opacity": 0.2
+        },
+        {
+          "offset": 0.5,
+          "opacity": 1
+        },
+        {
+          "offset": 0.75,
+          "opacity": 0.2
+        },
+        {
+          "offset": 1,
+          "opacity": 1
+        }
+      ]
+    }
+  }
+}

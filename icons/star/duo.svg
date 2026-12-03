@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3.75l2.469 5.602 6.091.617-4.565 4.079 1.296 5.983L12 16.95l-5.29 3.081 1.296-5.983-4.565-4.079 6.091-.617Z" data-part="star" data-fx="tint" fill="currentColor" fill-opacity=".16"/>
+  <path d="M19 3v2.5M17.75 4.25h2.5" data-part="sparkle" data-fx="accent"/>
+</svg>

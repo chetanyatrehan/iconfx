@@ -1,0 +1,31 @@
+{
+  "duration": 1000,
+  "easing": "ease-in-out",
+  "parts": {
+    "cloth": {
+      "origin": [6, 8.5],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.25,
+          "transform": "scaleX(0.82)"
+        },
+        {
+          "offset": 0.5,
+          "transform": "scaleX(1.04)"
+        },
+        {
+          "offset": 0.75,
+          "transform": "scaleX(0.92)"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}

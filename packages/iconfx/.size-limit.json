@@ -18,7 +18,7 @@
     "path": "dist/index.js",
     "import": "*",
     "ignore": ["react"],
-    "limit": "2.7 kB"
+    "limit": "5.25 kB"
   },
   {
     "name": "One raw SVG string",

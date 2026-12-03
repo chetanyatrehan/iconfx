@@ -1,0 +1,44 @@
+{
+  "duration": 900,
+  "easing": "ease-in-out",
+  "parts": {
+    "star": {
+      "origin": [12, 12.75],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.3,
+          "transform": "rotate(18deg) scale(1.15)"
+        },
+        {
+          "offset": 0.6,
+          "transform": "rotate(-8deg) scale(0.96)"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    },
+    "sparkle": {
+      "origin": [19, 4.25],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.45,
+          "transform": "rotate(90deg) scale(1.4)"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}

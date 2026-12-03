@@ -1,0 +1,35 @@
+{
+  "duration": 1100,
+  "easing": "ease-in-out",
+  "parts": {
+    "needle": {
+      "origin": [12, 12],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.25,
+          "transform": "rotate(40deg)"
+        },
+        {
+          "offset": 0.5,
+          "transform": "rotate(-25deg)"
+        },
+        {
+          "offset": 0.7,
+          "transform": "rotate(12deg)"
+        },
+        {
+          "offset": 0.85,
+          "transform": "rotate(-5deg)"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "duration": 1000,
+  "easing": "ease-in-out",
+  "parts": {
+    "pencil": {
+      "origin": [4, 20],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.2,
+          "transform": "translate(-1px, 0.5px) rotate(-4deg)"
+        },
+        {
+          "offset": 0.4,
+          "transform": "translate(1px, -0.5px) rotate(3deg)"
+        },
+        {
+          "offset": 0.6,
+          "transform": "translate(-0.5px, 0.5px) rotate(-2deg)"
+        },
+        {
+          "offset": 0.8,
+          "transform": "rotate(1deg)"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}
