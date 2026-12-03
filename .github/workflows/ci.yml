@@ -38,6 +38,9 @@ jobs:
       - name: Verify registry signatures
         run: npm audit signatures
 
+      - name: Check that every dependency is at least 14 days old
+        run: npm run deps:age
+
       - name: Lint and format
         run: npx biome ci .
 

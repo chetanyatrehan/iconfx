@@ -71,6 +71,14 @@ Pick the bump type and write one or two sentences for the changelog. Docs, tests
 
 The package has zero runtime dependencies and should stay that way. New dev dependencies need a reason in the pull request, an exact version at least 14 days old, and a note of its weekly downloads and maintainers.
 
+The 14-day rule covers indirect dependencies too. Install or update with a cut-off date, so npm only picks versions published before it:
+
+```sh
+npm install --before=YYYY-MM-DD   # today minus 14 days
+```
+
+`npm run deps:age` checks every package in the lockfile against the registry, and CI runs it on every push.
+
 ## Releasing
 
 ### The first release (1.0.0)
