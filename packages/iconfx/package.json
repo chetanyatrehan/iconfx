@@ -4,7 +4,7 @@
   "description": "Animated React icons drawn from scratch, in Line, Duo and Solid variants. Tree-shakable, typed, zero dependencies.",
   "license": "MIT",
   "author": "Chetanya Trehan (https://github.com/chetanyatrehan)",
-  "homepage": "https://github.com/chetanyatrehan/iconfx#readme",
+  "homepage": "https://iconfx.vercel.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/chetanyatrehan/iconfx.git",
