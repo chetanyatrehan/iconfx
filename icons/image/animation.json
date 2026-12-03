@@ -1,0 +1,30 @@
+{
+  "duration": 900,
+  "easing": "ease-in-out",
+  "parts": {
+    "sun": {
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.3,
+          "transform": "translateY(1.5px)"
+        },
+        {
+          "offset": 0.6,
+          "transform": "translateY(-0.75px)"
+        },
+        {
+          "offset": 0.8,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}

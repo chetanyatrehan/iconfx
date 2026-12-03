@@ -1,0 +1,30 @@
+{
+  "duration": 800,
+  "easing": "ease-in-out",
+  "parts": {
+    "clip": {
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.3,
+          "transform": "translateY(-1px)"
+        },
+        {
+          "offset": 0.55,
+          "transform": "translateY(0.25px)"
+        },
+        {
+          "offset": 0.75,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}

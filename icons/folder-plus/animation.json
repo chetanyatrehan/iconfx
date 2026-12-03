@@ -1,0 +1,52 @@
+{
+  "duration": 900,
+  "easing": "ease-in-out",
+  "parts": {
+    "plus": {
+      "origin": [12, 13.5],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.3,
+          "transform": "rotate(90deg) scale(1.25)"
+        },
+        {
+          "offset": 0.6,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    },
+    "folder": {
+      "origin": [12, 19],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.3,
+          "transform": "scaleY(0.9)"
+        },
+        {
+          "offset": 0.55,
+          "transform": "scaleY(1.04)"
+        },
+        {
+          "offset": 0.75,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}
