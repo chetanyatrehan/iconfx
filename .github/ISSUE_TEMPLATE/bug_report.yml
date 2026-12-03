@@ -1,0 +1,42 @@
+name: Bug report
+description: An icon draws wrong, or a prop does not work as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you expected, and what happened instead. A screenshot helps for drawing problems.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: A link (CodeSandbox, StackBlitz) or the smallest code that shows the problem.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: iconfx version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: React version, browser and OS
+      placeholder: "React 19, Firefox 140, Windows 11"
+    validations:
+      required: true
+  - type: dropdown
+    id: usage
+    attributes:
+      label: How is the icon used?
+      options:
+        - React component
+        - Raw SVG string
+        - .svg file
+    validations:
+      required: true

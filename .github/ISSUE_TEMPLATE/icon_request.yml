@@ -1,0 +1,23 @@
+name: Icon request
+description: Suggest an icon that is missing.
+labels: [icon request]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Icon name
+      description: The object it shows, in kebab-case.
+      placeholder: "credit-card"
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: Where would you use it?
+      description: For example a button label or a menu item.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Ideas for the drawing, the Duo accent or the animation
