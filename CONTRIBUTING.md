@@ -18,6 +18,7 @@ npm ci
 | ------------------ | ------------------------------------------------------------------------------ |
 | `icons/`           | The source of every icon: three variant SVGs, `meta.json` and `animation.json` |
 | `packages/iconfx/` | The npm package. `src/generated/` is written by the build script, not by hand  |
+| `apps/docs/`       | The documentation site, deployed on Vercel from `apps/docs/vercel.json`        |
 | `apps/sheet/`      | The contact sheet for reviewing icons                                          |
 | `scripts/`         | The icon linter, the build script and release helpers                          |
 
@@ -30,6 +31,8 @@ Run from the repository root:
 | `npm run icons:lint`  | Checks every icon against [ICON_GUIDELINES.md](ICON_GUIDELINES.md)                      |
 | `npm run icons:build` | Generates components, SVG strings and `.svg` files into `packages/iconfx/src/generated` |
 | `npm run sheet:dev`   | Builds the icons and opens the contact sheet with hot reload                            |
+| `npm run docs:dev`    | Builds the icons and opens the docs site with hot reload                                |
+| `npm run docs:build`  | Builds the docs site into `apps/docs/dist`                                              |
 | `npm run build`       | Builds the icons, then the package into `packages/iconfx/dist`                          |
 | `npm test`            | Runs the package tests (Vitest) and the script tests (`node --test`)                    |
 | `npm run typecheck`   | Type-checks the package and the contact sheet                                           |
