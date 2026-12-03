@@ -16,7 +16,7 @@
     "build": "npm run icons:build && npm run build -w packages/iconfx",
     "test": "npm run icons:build && npm test -w packages/iconfx && npm run test:scripts",
     "test:scripts": "node --test \"scripts/**/*.test.mjs\"",
-    "typecheck": "npm run icons:build && npm run typecheck -w packages/iconfx -w apps/sheet",
+    "typecheck": "npm run icons:build && npm run typecheck -w packages/iconfx -w apps/sheet -w apps/docs",
     "sheet:dev": "npm run icons:build && npm run dev -w apps/sheet",
     "sheet:build": "npm run icons:build && npm run build -w apps/sheet",
     "size": "npm run build && npm run size -w packages/iconfx",
@@ -24,7 +24,9 @@
     "format": "biome check --write .",
     "changeset": "changeset",
     "readme:npm": "node scripts/build-npm-readme.mjs",
-    "pack:check": "node scripts/check-pack.mjs"
+    "pack:check": "node scripts/check-pack.mjs",
+    "docs:dev": "npm run icons:build && npm run dev -w apps/docs",
+    "docs:build": "npm run icons:build && npm run build -w apps/docs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",

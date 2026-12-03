@@ -1,0 +1,16 @@
+{
+  "name": "@iconfx/docs",
+  "private": true,
+  "description": "Demo and documentation site for iconfx.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "vite": "8.3.8"
+  }
+}
