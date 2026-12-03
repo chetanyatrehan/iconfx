@@ -14,12 +14,12 @@ npm ci
 
 ## Repository layout
 
-| Path               | What it holds                                                                 |
-| ------------------ | ----------------------------------------------------------------------------- |
-| `icons/`           | The source of every icon: `line.svg`, `duo.svg`, `solid.svg` and `meta.json`  |
-| `packages/iconfx/` | The npm package. `src/generated/` is written by the build script, not by hand |
-| `apps/sheet/`      | The contact sheet for reviewing icons                                         |
-| `scripts/`         | The icon linter, the build script and release helpers                         |
+| Path               | What it holds                                                                  |
+| ------------------ | ------------------------------------------------------------------------------ |
+| `icons/`           | The source of every icon: three variant SVGs, `meta.json` and `animation.json` |
+| `packages/iconfx/` | The npm package. `src/generated/` is written by the build script, not by hand  |
+| `apps/sheet/`      | The contact sheet for reviewing icons                                          |
+| `scripts/`         | The icon linter, the build script and release helpers                          |
 
 ## Commands
 
@@ -43,9 +43,9 @@ Run from the repository root:
 ## Adding an icon
 
 1. Read [ICON_GUIDELINES.md](ICON_GUIDELINES.md).
-2. Create `icons/<name>/` with `line.svg`, `duo.svg`, `solid.svg` and `meta.json`. Draw the icon from scratch: never copy or trace another icon set.
+2. Create `icons/<name>/` with `line.svg`, `duo.svg`, `solid.svg`, `meta.json` and `animation.json`. Draw the icon from scratch: never copy or trace another icon set. Mark the moving pieces with `data-part`.
 3. Run `npm run icons:lint` and fix every problem it reports.
-4. Run `npm run sheet:dev` and check the icon at every size, on light and dark, with the grid overlay on.
+4. Run `npm run sheet:dev` and check the icon at every size, on light and dark, with the grid overlay on, and its animation with **Animate** set to Loop.
 5. Run `npm test`. A new icon changes the snapshot: check the diff, then update it with `npx vitest run -u` in `packages/iconfx`.
 
 Icons are reviewed in batches of about 20 before they are merged.

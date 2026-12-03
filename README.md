@@ -5,8 +5,8 @@ Animated React icons, drawn from scratch, in three styles: Line, Duo and Solid.
 > **In development.** Nothing is published to npm yet. The first release will be 1.0.0, with 100 to 150 icons. See the [roadmap](ROADMAP.md).
 
 - **Duo, the signature style.** A soft 16% accent fill plus exactly one small accent detail, such as the dot on a bell or the sparkle on a heart.
-- **Built-in animation** for every icon, on hover, on click or always. It is turned off when the user prefers reduced motion. (Planned for milestone 1.)
-- **Tree-shakable.** Each icon is its own module. Importing one icon adds about 830 B (minified and brotli-compressed) to your bundle.
+- **Built-in animation** for every icon, on hover, on click or in a loop: the bell swings, the heart beats, the door opens. Nothing moves when the user prefers reduced motion.
+- **Tree-shakable.** Each icon is its own module. Importing one icon, with its animation, adds about 1.6 kB (minified and brotli-compressed) to your bundle, and each further icon about 0.2 kB.
 - **Zero runtime dependencies.** React 18 or 19 is a peer dependency.
 - **Raw SVG too.** Every icon is also exported as an SVG string and an `.svg` file, for projects without React.
 
@@ -22,18 +22,26 @@ import { BellIcon } from "@chetanyatrehan/iconfx";
 <BellIcon />
 <BellIcon variant="duo" size={32} accent="#1D9E75" />
 <BellIcon variant="solid" title="Notifications" />
+<BellIcon animate="hover" />
 ```
 
-| Prop          | Type                       | Default          | What it does                                                        |
-| ------------- | -------------------------- | ---------------- | ------------------------------------------------------------------- |
-| `variant`     | `"line"` `"duo"` `"solid"` | `"line"`         | Drawing style                                                       |
-| `size`        | number or CSS length       | `24`             | Width and height                                                    |
-| `color`       | CSS colour                 | `"currentColor"` | Main colour. The default follows the surrounding text colour.       |
-| `accent`      | CSS colour                 | `#378ADD`        | Colour of the Duo tint and accent detail                            |
-| `strokeWidth` | number                     | `1.75`           | Stroke width on the 24 × 24 grid                                    |
-| `title`       | string                     | none             | Accessible name. Without it the icon is hidden from screen readers. |
+| Prop          | Type                               | Default          | What it does                                                        |
+| ------------- | ---------------------------------- | ---------------- | ------------------------------------------------------------------- |
+| `variant`     | `"line"` `"duo"` `"solid"`         | `"line"`         | Drawing style                                                       |
+| `size`        | number or CSS length               | `24`             | Width and height                                                    |
+| `color`       | CSS colour                         | `"currentColor"` | Main colour. The default follows the surrounding text colour.       |
+| `accent`      | CSS colour                         | `#378ADD`        | Colour of the Duo tint and accent detail                            |
+| `strokeWidth` | number                             | `1.75`           | Stroke width on the 24 × 24 grid                                    |
+| `animate`     | `false` `"hover"` `"click"` `true` | `false`          | When the animation plays. `true` loops it with a short pause.       |
+| `title`       | string                             | none             | Accessible name. Without it the icon is hidden from screen readers. |
 
 Any other SVG attribute, such as `className`, `style` or `onClick`, is passed to the `<svg>` element, and a `ref` points to it.
+
+### Animation
+
+Animations use the browser's Web Animations API. Each icon's keyframes live in its own module, so you only ship the animations of the icons you import, with no stylesheet to add. Only `transform` and `opacity` change, which keeps the motion smooth on busy pages. When the user has turned on "reduce motion" in their system settings, nothing plays, and a running loop stops at once.
+
+The icons are client components (`"use client"`), so they work in the Next.js App Router, including inside server components.
 
 ### One accent colour for the whole site
 
