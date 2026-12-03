@@ -12,7 +12,7 @@
   --rule: rgba(31, 34, 38, 0.14);
   --ink: #1f2226;
   --muted: #555a60;
-  --faint: #858a8f;
+  --faint: #5b6066;
   --accent: #2453d6;
   --accent-soft: rgba(36, 83, 214, 0.12);
   --code-bg: #1d2024;
@@ -556,7 +556,7 @@ pre.code {
 }
 
 .tok-comment {
-  color: #7f858c;
+  color: #8a9097;
 }
 
 /* ---------------------------------------------------------------- tables, page heads */
@@ -679,4 +679,10 @@ thead th {
   .site-footer {
     margin-top: 112px;
   }
+}
+
+/* Shown until 1.0.0 is published; remove the [data-prerelease] notes at release. */
+.prerelease {
+  margin-top: 8px;
+  color: var(--accent);
 }
