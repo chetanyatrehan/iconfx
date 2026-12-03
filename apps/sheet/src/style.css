@@ -187,3 +187,12 @@ main {
     width: 140px;
   }
 }
+
+.top select {
+  padding: 5px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--light);
+  color: var(--ink);
+  font: inherit;
+}

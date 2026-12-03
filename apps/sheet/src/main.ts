@@ -1,8 +1,9 @@
 // Contact sheet: every icon in every variant, at 16, 24, 32, 48 and 96 px,
-// on a light and a dark background, with an optional construction grid.
+// on a light and a dark background, with an optional construction grid and
+// each icon's animation on hover, on click or in a loop.
 // Used to review icons in batches before they are merged (ICON_GUIDELINES.md).
 
-import type { IconComponent, IconVariant } from "@chetanyatrehan/iconfx";
+import type { IconComponent, IconProps, IconVariant } from "@chetanyatrehan/iconfx";
 import * as library from "@chetanyatrehan/iconfx";
 import { manifest } from "iconfx-manifest";
 import { createElement as h, type ReactNode, StrictMode, useState } from "react";
@@ -13,6 +14,13 @@ const SIZES = [16, 24, 32, 48, 96];
 const OVERLAY_FROM = 48;
 
 const components = library as unknown as Record<string, IconComponent>;
+
+const ANIMATE: { label: string; value: NonNullable<IconProps["animate"]> }[] = [
+  { label: "Off", value: false },
+  { label: "Hover", value: "hover" },
+  { label: "Click", value: "click" },
+  { label: "Loop", value: true },
+];
 
 /** The 24-unit grid, the live area and the four keyline shapes from the guidelines. */
 function Overlay() {
@@ -33,7 +41,12 @@ function Overlay() {
   );
 }
 
-type Settings = { accent: string; strokeWidth: number; grid: boolean };
+type Settings = {
+  accent: string;
+  strokeWidth: number;
+  grid: boolean;
+  animate: NonNullable<IconProps["animate"]>;
+};
 
 function IconRow({ entry, settings }: { entry: (typeof manifest)[number]; settings: Settings }) {
   const Icon = components[entry.component];
@@ -59,6 +72,7 @@ function IconRow({ entry, settings }: { entry: (typeof manifest)[number]; settin
                   size,
                   accent: settings.accent,
                   strokeWidth: settings.strokeWidth,
+                  animate: settings.animate,
                 }),
                 settings.grid && size >= OVERLAY_FROM ? h(Overlay) : null,
               ),
@@ -86,6 +100,7 @@ function App() {
   const [accent, setAccent] = useState("#378ADD");
   const [strokeWidth, setStrokeWidth] = useState(1.75);
   const [grid, setGrid] = useState(false);
+  const [animate, setAnimate] = useState(1);
 
   const needle = query.trim().toLowerCase();
   const shown = manifest.filter(
@@ -150,6 +165,22 @@ function App() {
         }),
         "Grid and keylines (48 px and up)",
       ),
+      h(
+        "label",
+        null,
+        "Animate",
+        h(
+          "select",
+          {
+            value: animate,
+            onChange: (event: { target: HTMLSelectElement }) =>
+              setAnimate(Number(event.target.value)),
+          },
+          ...ANIMATE.map((option, index) =>
+            h("option", { key: option.label, value: index }, option.label),
+          ),
+        ),
+      ),
     ),
     h(
       "main",
@@ -157,7 +188,11 @@ function App() {
       shown.length === 0
         ? h("p", { className: "empty" }, "No icon matches that filter.")
         : shown.map((entry) =>
-            h(IconRow, { key: entry.name, entry, settings: { accent, strokeWidth, grid } }),
+            h(IconRow, {
+              key: entry.name,
+              entry,
+              settings: { accent, strokeWidth, grid, animate: ANIMATE[animate]?.value ?? false },
+            }),
           ),
     ),
   );
