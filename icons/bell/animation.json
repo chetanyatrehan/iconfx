@@ -1,0 +1,37 @@
+{
+  "duration": 1000,
+  "easing": "ease-in-out",
+  "parts": {
+    "bell": {
+      "origin": [12, 2.5],
+      "keyframes": [
+        { "offset": 0, "transform": "none" },
+        { "offset": 0.15, "transform": "rotate(16deg)" },
+        { "offset": 0.35, "transform": "rotate(-12deg)" },
+        { "offset": 0.55, "transform": "rotate(7deg)" },
+        { "offset": 0.75, "transform": "rotate(-3deg)" },
+        { "offset": 1, "transform": "none" }
+      ]
+    },
+    "clapper": {
+      "keyframes": [
+        { "offset": 0, "transform": "none" },
+        { "offset": 0.2, "transform": "translateX(-1.5px)" },
+        { "offset": 0.4, "transform": "translateX(1.5px)" },
+        { "offset": 0.6, "transform": "translateX(-0.8px)" },
+        { "offset": 0.8, "transform": "translateX(0.4px)" },
+        { "offset": 1, "transform": "none" }
+      ]
+    },
+    "dot": {
+      "origin": [19.5, 4],
+      "keyframes": [
+        { "offset": 0, "transform": "none" },
+        { "offset": 0.2, "transform": "scale(1.35)" },
+        { "offset": 0.4, "transform": "scale(0.9)" },
+        { "offset": 0.6, "transform": "none" },
+        { "offset": 1, "transform": "none" }
+      ]
+    }
+  }
+}
