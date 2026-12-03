@@ -378,7 +378,12 @@ export function lintAnimation(source, partsByVariant) {
 
     const first = keyframes[0];
     const last = keyframes[keyframes.length - 1];
-    const rest = (frame) => `${frame.transform ?? "none"}|${frame.opacity ?? 1}`;
+    // A full turn (rotate(360deg)) ends where it started, like none.
+    const still = (transform) => {
+      const turn = /^rotate\((-?[\d.]+)deg\)$/.exec(transform ?? "");
+      return transform === undefined || (turn && Number(turn[1]) % 360 === 0) ? "none" : transform;
+    };
+    const rest = (frame) => `${still(frame.transform)}|${frame.opacity ?? 1}`;
     if (rest(first) !== rest(last)) {
       say(
         `${where} must end where it starts (same transform and opacity), so the icon comes to rest`,
