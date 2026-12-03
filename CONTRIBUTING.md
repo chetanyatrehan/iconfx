@@ -104,7 +104,7 @@ npm Trusted Publishing can only be set up for a package that already exists, so 
 
 3. Commit as `chore: release 1.0.0`, push, and wait for CI to pass.
 4. Publish from that commit with `npm publish -w packages/iconfx --access public`. npm asks for two-factor authentication.
-5. Tag the commit (`git tag v1.0.0`, `git push origin v1.0.0`) so the release is traceable. The tag does not start the Release workflow until Trusted Publishing is set up.
+5. Tag the commit so the release is traceable. A version tag starts the Release workflow, which would try to publish the same version again, so disable that workflow while the tag is pushed (`gh workflow disable release.yml`, push the tag, then `gh workflow enable release.yml`).
 6. On npmjs.com, add a Trusted Publisher for the package: this repository, the `release.yml` workflow and the `npm` environment, allowed to stage only.
 
 ### Every later release
