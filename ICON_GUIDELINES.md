@@ -6,25 +6,25 @@ All icons are drawn from scratch for this project. Never copy, trace or adapt pa
 
 ## Canvas
 
-| Rule | Value |
-| --- | --- |
-| Canvas | 24 × 24, `viewBox="0 0 24 24"` **(linted)** |
-| Padding | 2 on every side |
-| Live area | 20 × 20, from 2 to 22 on both axes |
-| Geometry | Every point, curve and arc stays inside the live area **(linted)** |
+| Rule            | Value                                                                                         |
+| --------------- | --------------------------------------------------------------------------------------------- |
+| Canvas          | 24 × 24, `viewBox="0 0 24 24"` **(linted)**                                                   |
+| Padding         | 2 on every side                                                                               |
+| Live area       | 20 × 20, from 2 to 22 on both axes                                                            |
+| Geometry        | Every point, curve and arc stays inside the live area **(linted)**                            |
 | Stroke overhang | The stroke may extend up to half its width (0.875) into the padding. Nothing else goes there. |
-| Coordinates | Prefer multiples of 0.25. Keep at most 3 decimals. |
+| Coordinates     | Prefer multiples of 0.25. Keep at most 3 decimals.                                            |
 
 ## Keyline shapes
 
 Keylines are the standard outlines an icon's main shape should fill. Different shapes need different sizes to look equally big: a circle filling the live area looks smaller than a square that does the same.
 
-| Keyline | Size | Position | Use for |
-| --- | --- | --- | --- |
-| Circle | diameter 20 | centre 12, 12 | round objects: clock, globe, avatar |
-| Square | 18 × 18 | 3 to 21 | square objects: app, calendar, image |
-| Portrait | 16 × 20 | x 4 to 20, y 2 to 22 | tall objects: phone, file, bottle |
-| Landscape | 20 × 16 | x 2 to 22, y 4 to 20 | wide objects: laptop, card, envelope |
+| Keyline   | Size        | Position             | Use for                              |
+| --------- | ----------- | -------------------- | ------------------------------------ |
+| Circle    | diameter 20 | centre 12, 12        | round objects: clock, globe, avatar  |
+| Square    | 18 × 18     | 3 to 21              | square objects: app, calendar, image |
+| Portrait  | 16 × 20     | x 4 to 20, y 2 to 22 | tall objects: phone, file, bottle    |
+| Landscape | 20 × 16     | x 2 to 22, y 4 to 20 | wide objects: laptop, card, envelope |
 
 The contact sheet's grid overlay draws all four. A main shape should touch its keyline on at least two opposite sides. Thin or pointed shapes, such as arrows or a paper plane, may reach the live area edge.
 
@@ -60,12 +60,12 @@ Duo is the Line icon plus two things:
 
 The accent detail says something about the icon. It is never decoration for its own sake:
 
-| Detail | Example |
-| --- | --- |
-| A status dot | the notification dot on a bell |
-| A sparkle | love or "new" on a heart or star |
-| A glint | the reflection on a lens or a screen |
-| Motion lines | speed lines behind a paper plane |
+| Detail             | Example                               |
+| ------------------ | ------------------------------------- |
+| A status dot       | the notification dot on a bell        |
+| A sparkle          | love or "new" on a heart or star      |
+| A glint            | the reflection on a lens or a screen  |
+| Motion lines       | speed lines behind a paper plane      |
 | The part that acts | the door of a house, the tip of a pen |
 
 It fits inside a 6 × 6 box, unless it is the "part that acts". It sits where the eye expects it, usually the top right for dots and sparkles. One accent element may contain several subpaths, such as two speed lines, as long as they read as one detail.
