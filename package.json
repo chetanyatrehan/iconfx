@@ -27,7 +27,8 @@
     "pack:check": "node scripts/check-pack.mjs",
     "docs:dev": "npm run icons:build && npm run dev -w apps/docs",
     "docs:build": "npm run icons:build && npm run build -w apps/docs",
-    "deps:age": "node scripts/check-dependency-age.mjs"
+    "deps:age": "node scripts/check-dependency-age.mjs",
+    "preview:image": "npm run icons:build && node scripts/build-preview.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",

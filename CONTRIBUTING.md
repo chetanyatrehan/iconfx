@@ -26,20 +26,22 @@ npm ci
 
 Run from the repository root:
 
-| Command               | What it does                                                                            |
-| --------------------- | --------------------------------------------------------------------------------------- |
-| `npm run icons:lint`  | Checks every icon against [ICON_GUIDELINES.md](ICON_GUIDELINES.md)                      |
-| `npm run icons:build` | Generates components, SVG strings and `.svg` files into `packages/iconfx/src/generated` |
-| `npm run sheet:dev`   | Builds the icons and opens the contact sheet with hot reload                            |
-| `npm run docs:dev`    | Builds the icons and opens the docs site with hot reload                                |
-| `npm run docs:build`  | Builds the docs site into `apps/docs/dist`                                              |
-| `npm run build`       | Builds the icons, then the package into `packages/iconfx/dist`                          |
-| `npm test`            | Runs the package tests (Vitest) and the script tests (`node --test`)                    |
-| `npm run typecheck`   | Type-checks the package and the contact sheet                                           |
-| `npm run lint`        | Checks formatting and lint rules with Biome                                             |
-| `npm run format`      | Applies Biome formatting and safe fixes                                                 |
-| `npm run size`        | Builds, then checks the output against the size budget                                  |
-| `npm run pack:check`  | Lists the files npm would publish and fails on anything unexpected                      |
+| Command                 | What it does                                                                            |
+| ----------------------- | --------------------------------------------------------------------------------------- |
+| `npm run icons:lint`    | Checks every icon against [ICON_GUIDELINES.md](ICON_GUIDELINES.md)                      |
+| `npm run icons:build`   | Generates components, SVG strings and `.svg` files into `packages/iconfx/src/generated` |
+| `npm run sheet:dev`     | Builds the icons and opens the contact sheet with hot reload                            |
+| `npm run docs:dev`      | Builds the icons and opens the docs site with hot reload                                |
+| `npm run docs:build`    | Builds the docs site into `apps/docs/dist`                                              |
+| `npm run preview:image` | Rebuilds the README preview image, `apps/docs/public/preview.svg`                       |
+| `npm run deps:age`      | Checks that every locked package is at least 14 days old                                |
+| `npm run build`         | Builds the icons, then the package into `packages/iconfx/dist`                          |
+| `npm test`              | Runs the package tests (Vitest) and the script tests (`node --test`)                    |
+| `npm run typecheck`     | Type-checks the package and the contact sheet                                           |
+| `npm run lint`          | Checks formatting and lint rules with Biome                                             |
+| `npm run format`        | Applies Biome formatting and safe fixes                                                 |
+| `npm run size`          | Builds, then checks the output against the size budget                                  |
+| `npm run pack:check`    | Lists the files npm would publish and fails on anything unexpected                      |
 
 `ignore-scripts=true` also turns off `pre` and `post` scripts, so commands that need generated files run `icons:build` themselves.
 
