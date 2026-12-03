@@ -1,8 +1,7 @@
-// Everything the pages know about the icons: the manifest, each icon's
-// component and raw SVG, plate numbers, and the code snippets people copy.
-import type { IconComponent, IconProps, IconVariant } from "@chetanyatrehan/iconfx";
-import * as library from "@chetanyatrehan/iconfx";
-import * as strings from "@chetanyatrehan/iconfx/strings";
+// Everything the pages know about the icons: the manifest, plate numbers and
+// the code snippets people copy. The components themselves come from ./loaders
+// or are imported by name.
+import type { IconProps, IconVariant } from "@chetanyatrehan/iconfx";
 import { manifest } from "iconfx-manifest";
 
 export const PACKAGE = "@chetanyatrehan/iconfx";
@@ -17,16 +16,12 @@ export type Entry = {
   kind: string;
   /** The icon's number on the sheet, such as "PL.012". */
   plate: string;
-  Icon: IconComponent;
 };
 
-const components = library as unknown as Record<string, IconComponent>;
-
-export const ENTRIES: Entry[] = manifest.map((entry, index) => {
-  const Icon = components[entry.component];
-  if (!Icon) throw new Error(`${entry.component} is missing from the library`);
-  return { ...entry, plate: `PL.${String(index + 1).padStart(3, "0")}`, Icon };
-});
+export const ENTRIES: Entry[] = manifest.map((entry, index) => ({
+  ...entry,
+  plate: `PL.${String(index + 1).padStart(3, "0")}`,
+}));
 
 export function findEntry(name: string | null): Entry | undefined {
   return ENTRIES.find((entry) => entry.name === name);
@@ -65,6 +60,8 @@ export const CATEGORY_LABELS: Record<string, string> = {
   dev: "Developer",
 };
 
+// ---------------------------------------------------------------- snippets and settings
+
 export type Settings = {
   variant: IconVariant;
   size: number;
@@ -97,11 +94,6 @@ export function importSnippet(entry: Entry): string {
 
 const camel = (value: string) =>
   value.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
-
-/** The raw SVG markup the package exports, for people without React. */
-export function svgMarkup(entry: Entry, variant: IconVariant): string {
-  return (strings as Record<string, string>)[camel(`${entry.name}-${variant}`)] ?? "";
-}
 
 /** The name of the raw SVG string export, such as "bellDuo". */
 export function stringName(entry: Entry, variant: IconVariant): string {

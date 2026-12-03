@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 
@@ -32,8 +32,41 @@ function partials(): Plugin {
   };
 }
 
+/**
+ * Publishes the package's raw SVG files at /svg/, such as /svg/bell-duo.svg.
+ * Pages fetch one when someone copies or views it, so the 360 files never sit
+ * in the JavaScript bundle.
+ */
+function svgFiles(): Plugin {
+  const dir = library("src/generated/svg");
+  return {
+    name: "iconfx-svg-files",
+    configureServer(server) {
+      server.middlewares.use("/svg/", (request, response, next) => {
+        const file = (request.url ?? "").replace(/^\//, "").split("?")[0] ?? "";
+        if (!/^[a-z0-9-]+\.svg$/.test(file)) return next();
+        try {
+          response.setHeader("Content-Type", "image/svg+xml");
+          response.end(readFileSync(`${dir}/${file}`));
+        } catch {
+          next();
+        }
+      });
+    },
+    generateBundle() {
+      for (const file of readdirSync(dir).filter((name) => name.endsWith(".svg"))) {
+        this.emitFile({
+          type: "asset",
+          fileName: `svg/${file}`,
+          source: readFileSync(`${dir}/${file}`),
+        });
+      }
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [partials()],
+  plugins: [partials(), svgFiles()],
   resolve: {
     // Use the library's source, so the site always shows the current icons.
     // `npm run docs:dev` builds the icons first.
@@ -49,6 +82,14 @@ export default defineConfig({
       input: Object.fromEntries(
         PAGES.map((page) => [page, here(page === "index" ? "index.html" : `${page}/index.html`)]),
       ),
+      output: {
+        // One chunk for the whole library instead of one per icon. Compressed
+        // together the 120 icons are about 15 kB; sent one by one they are
+        // about 50 kB and 120 requests. Every page shares the cached chunk.
+        manualChunks(id) {
+          if (id.replaceAll("\\", "/").includes("/packages/iconfx/src/")) return "iconfx";
+        },
+      },
       onwarn(warning, warn) {
         // The icons are marked "use client" for React Server Components; a
         // static site has no server components, so the directive does not matter here.

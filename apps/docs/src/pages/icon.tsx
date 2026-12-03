@@ -1,4 +1,4 @@
-import type { IconVariant } from "@chetanyatrehan/iconfx";
+import type { IconComponent, IconVariant } from "@chetanyatrehan/iconfx";
 import { StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -13,10 +13,10 @@ import {
   PACKAGE,
   type Settings,
   stringName,
-  svgMarkup,
 } from "../lib/catalog";
 import { highlight } from "../lib/code";
 import { byId } from "../lib/dom";
+import { components, loadSvg } from "../lib/loaders";
 import { copyText, startSite } from "../lib/site";
 
 startSite("03 / 04 · Plate");
@@ -38,8 +38,12 @@ function Code({ text }: { text: string }) {
   );
 }
 
-function Detail({ entry }: { entry: Entry }) {
-  const { Icon } = entry;
+/** Up to eight other icons from the same category. */
+function relatedTo(entry: Entry): Entry[] {
+  return ENTRIES.filter((item) => item.category === entry.category && item !== entry).slice(0, 8);
+}
+
+function Detail({ entry, Icon }: { entry: Entry; Icon: IconComponent }) {
   const saved = loadSettings();
   const [variant, setVariant] = useState<IconVariant>(saved.variant);
   const [grid, setGrid] = useState(true);
@@ -62,9 +66,19 @@ function Detail({ entry }: { entry: Entry }) {
   const index = ENTRIES.indexOf(entry);
   const previous = ENTRIES[(index - 1 + ENTRIES.length) % ENTRIES.length];
   const next = ENTRIES[(index + 1) % ENTRIES.length];
-  const related = ENTRIES.filter(
-    (item) => item.category === entry.category && item !== entry,
-  ).slice(0, 8);
+  const related = relatedTo(entry);
+
+  // The raw SVG is a separate small file, loaded for the variant on screen.
+  const [svg, setSvg] = useState("");
+  useEffect(() => {
+    let current = true;
+    loadSvg(entry, variant).then((text) => {
+      if (current) setSvg(text);
+    });
+    return () => {
+      current = false;
+    };
+  }, [entry, variant]);
 
   const snippets: Record<Tab, { label: string; text: string; copy: string }> = {
     react: {
@@ -72,7 +86,7 @@ function Detail({ entry }: { entry: Entry }) {
       text: `${importSnippet(entry)}\n\n${jsxSnippet(entry, settings)}\n${jsxSnippet(entry, settings, "hover")}`,
       copy: `${importSnippet(entry)}\n\n${jsxSnippet(entry, settings)}`,
     },
-    svg: { label: "SVG", text: svgMarkup(entry, variant), copy: svgMarkup(entry, variant) },
+    svg: { label: "SVG", text: svg, copy: svg },
     string: {
       label: "String",
       text: `import { ${stringName(entry, variant)} } from "${PACKAGE}/strings";`,
@@ -245,22 +259,27 @@ function Detail({ entry }: { entry: Entry }) {
             More in {CATEGORY_LABELS[entry.category] ?? entry.category}
           </p>
           <ul className="plates">
-            {related.map((item) => (
-              <li className="plate" key={item.name}>
-                <a className="plate-link" href={`/icon/?name=${item.name}`}>
-                  <span className="note plate-number">{item.plate}</span>
-                  <span className="plate-figure">
-                    <item.Icon
-                      variant={variant}
-                      size={28}
-                      accent={settings.accent}
-                      animate="hover"
-                    />
-                  </span>
-                  <span className="plate-name">{item.name}</span>
-                </a>
-              </li>
-            ))}
+            {related.map((item) => {
+              const RelatedIcon = components[item.component];
+              return (
+                <li className="plate" key={item.name}>
+                  <a className="plate-link" href={`/icon/?name=${item.name}`}>
+                    <span className="note plate-number">{item.plate}</span>
+                    <span className="plate-figure">
+                      {RelatedIcon ? (
+                        <RelatedIcon
+                          variant={variant}
+                          size={28}
+                          accent={settings.accent}
+                          animate="hover"
+                        />
+                      ) : null}
+                    </span>
+                    <span className="plate-name">{item.name}</span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </section>
       ) : null}
@@ -282,7 +301,10 @@ function NotFound({ name }: { name: string | null }) {
 
 const name = new URLSearchParams(location.search).get("name");
 const entry = findEntry(name) ?? (name === null ? ENTRIES[0] : undefined);
+const Icon = entry && components[entry.component];
 
 createRoot(byId("detail")).render(
-  <StrictMode>{entry ? <Detail entry={entry} /> : <NotFound name={name} />}</StrictMode>,
+  <StrictMode>
+    {entry && Icon ? <Detail entry={entry} Icon={Icon} /> : <NotFound name={name} />}
+  </StrictMode>,
 );

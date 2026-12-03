@@ -13,9 +13,9 @@ import {
   type Settings,
   SITE_ACCENT,
   saveSettings,
-  svgMarkup,
 } from "../lib/catalog";
 import { byId } from "../lib/dom";
+import { components, loadSvg } from "../lib/loaders";
 import { copyText, startSite } from "../lib/site";
 
 startSite("02 / 04 · Catalogue");
@@ -33,8 +33,9 @@ function matches(entry: Entry, query: string): boolean {
 
 function Plate({ entry, settings }: { entry: Entry; settings: Settings }) {
   const [active, setActive] = useState(false);
-  const { Icon } = entry;
+  const Icon = components[entry.component];
   const href = `/icon/?name=${entry.name}`;
+  if (!Icon) return null;
   return (
     <li
       className="plate"
@@ -73,8 +74,11 @@ function Plate({ entry, settings }: { entry: Entry; settings: Settings }) {
         </button>
         <button
           type="button"
-          onClick={() =>
-            copyText(svgMarkup(entry, settings.variant), `${entry.name}-${settings.variant}.svg`)
+          onClick={async () =>
+            copyText(
+              await loadSvg(entry, settings.variant),
+              `${entry.name}-${settings.variant}.svg`,
+            )
           }
         >
           SVG

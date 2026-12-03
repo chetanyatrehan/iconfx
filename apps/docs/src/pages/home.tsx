@@ -1,3 +1,18 @@
+import {
+  BellIcon,
+  CameraIcon,
+  CloudIcon,
+  CloudRainIcon,
+  HeartIcon,
+  HomeIcon,
+  type IconComponent,
+  LockIcon,
+  MailIcon,
+  RefreshIcon,
+  SendIcon,
+  SettingsIcon,
+  TrashIcon,
+} from "@chetanyatrehan/iconfx";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ENTRIES, findEntry } from "../lib/catalog";
@@ -14,11 +29,22 @@ byId<HTMLButtonElement>("replay").addEventListener("click", () => {
   stage.classList.add("is-playing");
 });
 
-const pick = (names: string[]) =>
-  names.map((name) => findEntry(name)).filter((entry) => entry !== undefined);
+// The home page imports only the icons it shows, so it loads 12 icons, not 120.
+const pick = (icons: Record<string, IconComponent>) =>
+  Object.entries(icons).flatMap(([name, Icon]) => {
+    const entry = findEntry(name);
+    return entry ? [{ ...entry, Icon }] : [];
+  });
 
 function Weights() {
-  const entries = pick(["home", "bell", "heart", "mail", "camera", "cloud"]);
+  const entries = pick({
+    home: HomeIcon,
+    bell: BellIcon,
+    heart: HeartIcon,
+    mail: MailIcon,
+    camera: CameraIcon,
+    cloud: CloudIcon,
+  });
   return (
     <>
       {(["line", "duo", "solid"] as const).map((variant) => (
@@ -36,16 +62,16 @@ function Weights() {
 }
 
 function Motion() {
-  const entries = pick([
-    "bell",
-    "heart",
-    "send",
-    "settings",
-    "lock",
-    "trash",
-    "cloud-rain",
-    "refresh",
-  ]);
+  const entries = pick({
+    bell: BellIcon,
+    heart: HeartIcon,
+    send: SendIcon,
+    settings: SettingsIcon,
+    lock: LockIcon,
+    trash: TrashIcon,
+    "cloud-rain": CloudRainIcon,
+    refresh: RefreshIcon,
+  });
   return (
     <>
       {entries.map(({ name, plate, Icon }) => (
