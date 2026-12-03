@@ -1,0 +1,31 @@
+{
+  "duration": 800,
+  "easing": "ease-in-out",
+  "parts": {
+    "glyph": {
+      "origin": [12, 12],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.25,
+          "transform": "scale(0.75)"
+        },
+        {
+          "offset": 0.5,
+          "transform": "scale(1.15) rotate(-6deg)"
+        },
+        {
+          "offset": 0.75,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}

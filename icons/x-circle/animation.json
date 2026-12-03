@@ -1,0 +1,23 @@
+{
+  "duration": 800,
+  "easing": "ease-in-out",
+  "parts": {
+    "cross": {
+      "origin": [12, 12],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "rotate(0deg)"
+        },
+        {
+          "offset": 0.6,
+          "transform": "rotate(360deg)"
+        },
+        {
+          "offset": 1,
+          "transform": "rotate(360deg)"
+        }
+      ]
+    }
+  }
+}

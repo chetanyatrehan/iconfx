@@ -1,0 +1,39 @@
+{
+  "duration": 900,
+  "easing": "ease-in-out",
+  "parts": {
+    "sign": {
+      "origin": [12, 20],
+      "keyframes": [
+        {
+          "offset": 0,
+          "transform": "none"
+        },
+        {
+          "offset": 0.15,
+          "transform": "rotate(-7deg)"
+        },
+        {
+          "offset": 0.3,
+          "transform": "rotate(6deg)"
+        },
+        {
+          "offset": 0.45,
+          "transform": "rotate(-4deg)"
+        },
+        {
+          "offset": 0.6,
+          "transform": "rotate(2deg)"
+        },
+        {
+          "offset": 0.75,
+          "transform": "none"
+        },
+        {
+          "offset": 1,
+          "transform": "none"
+        }
+      ]
+    }
+  }
+}
