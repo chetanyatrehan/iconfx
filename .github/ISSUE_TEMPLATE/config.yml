@@ -1,1 +1,8 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://iconfx.vercel.app/docs/
+    about: Props, animation, accent colours and using the icons without React.
+  - name: Report a security vulnerability
+    url: https://github.com/chetanyatrehan/iconfx/security/advisories/new
+    about: Please report security issues privately, not as a public issue.
